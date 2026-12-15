@@ -11,7 +11,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 header a{color:var(--accent);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
 header .brand{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:.3em;font-size:20px;color:var(--ink)}header .brand .mono{height:34px;width:auto;flex:none}
 .w{max-width:1120px;margin:0 auto;padding:0 20px}
-.hero{text-align:center;padding:34px 20px 26px}
+.hero{text-align:center;padding:40px 20px 34px}
 .eb{font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 12px;font-weight:500}
 h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(38px,6.4vw,64px);line-height:1.04;margin:0 0 14px}h1 em{font-style:italic;color:var(--accent)}
 .lede{max-width:600px;margin:0 auto 24px;color:var(--muted);font-size:17px}
@@ -20,8 +20,9 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clam
 .btn.g{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:34px 0 0}.orn i{width:54px;height:1px;background:var(--gold);opacity:.6}.orn b{width:5px;height:5px;border-radius:50%;background:var(--gold)}
 .tabs{position:sticky;top:0;z-index:5;background:rgba(251,250,248,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.tabs .w{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}.tabs .w::-webkit-scrollbar{display:none}
-.tabs a{flex:none;font-size:14.5px;text-decoration:none;color:var(--ink);padding:8px 16px;border-radius:999px;background:var(--bg2)}
+.tabs .w{display:flex;justify-content:center;gap:34px;overflow-x:auto;scrollbar-width:none}.tabs .w::-webkit-scrollbar{display:none}
+.tabs a{flex:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:16px 0 14px;border-bottom:1.5px solid transparent}
+.tabs a:hover,.tabs a:focus-visible{color:var(--accent);border-bottom-color:var(--gold)}
 section.u{padding-top:46px;padding-bottom:10px;scroll-margin-top:60px}#exclusif,#papeterie{scroll-margin-top:70px}
 h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(30px,4.4vw,42px);line-height:1.1;margin:0 0 8px}
 .ul{color:var(--muted);max-width:680px;margin:0 0 20px}
@@ -82,7 +83,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);padding:10px 
 @media (max-width:980px){.grid{gap:16px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mct{padding:11px 11px 13px}.mct b{font-size:19px}.mct i{font-size:12.5px}.mcgo{font-size:13.5px;padding:8px}.swb{font-size:0;padding:4px;gap:0;min-height:36px;min-width:36px;justify-content:center}.swb i{width:24px;height:24px}.sw{gap:8px}
 .duo{grid-template-columns:1fr;padding:16px}.cof{grid-template-columns:1fr}.bebe{grid-template-columns:1fr;text-align:center}.bebe svg{margin:0 auto}
-header>span:last-child{display:none}header{padding:16px}.w{padding-left:16px;padding-right:16px}.excl{padding:32px 18px;border-radius:22px}.tg b{font-size:17px}}
+header>span:last-child{display:none}.tabs .w{justify-content:flex-start;gap:24px}header{padding:16px}.w{padding-left:16px;padding-right:16px}.excl{padding:32px 18px;border-radius:22px}.tg b{font-size:17px}}
 @media (max-width:380px){.r2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#apercu,.gmc{transition:none}}
 .gm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -134,7 +135,9 @@ header>span:last-child{display:none}header{padding:16px}.w{padding-left:16px;pad
 <main id="contenu">
 <div class="w hero"><p class="eb">L’Atelier Malohe</p>
 <h1>Vos plus beaux jours,<br><em>signés à la main.</em></h1>
-<div class="cta"><a class="btn" href="#creer">Créer ma carte</a><a class="btn g" href="#exclusif">Sur mesure</a></div></div>
+<p class="lede">Cartes souvenirs parfumées, faire-part et coffrets de naissance, personnalisés et faits main près de Carvin.</p>
+<div class="cta"><a class="btn" href="#creer">Créer ma carte</a><a class="btn g" href="#exclusif">Sur mesure</a></div>
+<div class="orn" aria-hidden="true"><i></i><b></b><i></i></div></div>
 <nav class="tabs" aria-label="Univers de l’Atelier"><div class="w"><a href="#mariage">Mariage</a><a href="#papeterie">Papeterie</a><a href="#naissance">Naissance</a><a href="#bebe">Coffrets bébé</a><a href="#exclusif">Sur mesure</a></div></nav>
 
 <section class="u w" id="mariage" aria-labelledby="t-mar"><p class="eb">Mariage</p><h2 id="t-mar">La carte souvenir parfumée</h2>
