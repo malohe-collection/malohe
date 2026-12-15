@@ -49,6 +49,7 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clam
 .duo img{width:100%;height:auto;border-radius:14px;display:block}
 .duo h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:500;margin:0 0 8px;line-height:1.15}
 .duo ul{margin:8px 0 16px;padding-left:18px;color:#2f2f33}.duo li{margin:3px 0}
+.cof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 18px}.cof figure{margin:0}.cof img{display:block;width:100%;height:auto;border-radius:18px}.cof figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;text-align:center}
 .bebe{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
 .bebe svg{width:110px;height:110px}
 .excl{margin:56px 0 0;background:#1f1915;color:#f5efe6;border-radius:26px;padding:42px 28px;text-align:center}
@@ -79,7 +80,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);padding:10px 
 [hidden]{display:none!important}
 @media (max-width:980px){.grid{gap:16px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mct{padding:11px 11px 13px}.mct b{font-size:19px}.mct i{font-size:12.5px}.mcgo{font-size:13.5px;padding:8px}.swb{font-size:0;padding:4px;gap:0;min-height:36px;min-width:36px;justify-content:center}.swb i{width:24px;height:24px}.sw{gap:8px}
-.duo{grid-template-columns:1fr;padding:16px}.bebe{grid-template-columns:1fr;text-align:center}.bebe svg{margin:0 auto}
+.duo{grid-template-columns:1fr;padding:16px}.cof{grid-template-columns:1fr}.bebe{grid-template-columns:1fr;text-align:center}.bebe svg{margin:0 auto}
 header>span:last-child{display:none}header{padding:16px}.w{padding-left:16px;padding-right:16px}.excl{padding:32px 18px;border-radius:22px}.tg b{font-size:17px}}
 @media (max-width:380px){.r2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body><a class="skip" href="#contenu">Aller au contenu</a>
@@ -109,9 +110,12 @@ header>span:last-child{display:none}header{padding:16px}.w{padding-left:16px;pad
 <div class="grid"><article class="mc" data-s="arc-en-ciel" data-m="Arc-en-ciel" data-t="naissance"><img src="img/atelier/arc-en-ciel.webp" width="800" height="1000" alt="Modèle Arc-en-ciel" loading="lazy" decoding="async"><span class="mct"><b>Arc-en-ciel</b><i>Tons doux et arc-en-ciel, enveloppe assortie.</i><em>3,00 € avec enveloppe</em><button type="button" class="mcgo">Personnaliser</button></span></article><article class="mc" data-s="ciel-de-naissance" data-m="Ciel de naissance" data-t="naissance"><img src="img/atelier/ciel-de-naissance.webp" width="800" height="1000" alt="Modèle Ciel de naissance" loading="lazy" decoding="async"><span class="mct"><b>Ciel de naissance</b><i>Les étoiles du jour de sa naissance, sur fond nuit.</i><em>3,00 € avec enveloppe</em><button type="button" class="mcgo">Personnaliser</button></span></article><article class="mc" data-s="montgolfiere" data-m="Montgolfière" data-t="naissance"><img src="img/atelier/montgolfiere.webp" width="800" height="1000" alt="Modèle Montgolfière" loading="lazy" decoding="async"><span class="mct"><b>Montgolfière</b><i>« Bienvenue à bord », en bleu ciel et finition dorée.</i><em>3,00 € avec enveloppe</em><button type="button" class="mcgo">Personnaliser</button></span></article></div>
 </section>
 
-<section class="u w" id="bebe" aria-labelledby="t-bb"><div class="bebe"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#b98a55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="58" width="92" height="50" rx="8" fill="#f4f0ea"/><path d="M14 72h92"/><path d="M60 58v50"/><path d="M60 58c-8-12-24-12-22-2 1 5 13 4 22 2zM60 58c8-12 24-12 22 2-1 5-13 4-22-2z"/><path d="M42 16l8-5h20l8 5 7 9-7 4-4-3v24H46V26l-4 3-7-4z" fill="#fff"/><path d="M53 11c2 4 12 4 14 0"/></svg><div><p class="eb">Coffrets bébé</p><h2 id="t-bb">Le coffret de naissance personnalisé</h2>
-<p class="ul">Un body floqué à son prénom, une carte de naissance assortie et des soins tout doux pour bébé, réunis dans un coffret à offrir ou à se faire offrir.</p>
-<button type="button" class="btn mcb2" data-m="Coffret bébé" data-t="coffret">Composer mon coffret</button></div></div></section>
+<section class="u w" id="bebe" aria-labelledby="t-bb"><p class="eb">Coffrets bébé</p><h2 id="t-bb">Le coffret de naissance personnalisé</h2>
+<p class="ul">Brosse et peigne en bois, doudou tout doux, bavoir et lange en mousseline au prénom de bébé, et sa carte de naissance assortie : un coffret prêt à offrir, dans le thème de votre choix.</p>
+<div class="cof"><figure><img src="img/atelier/coffret-olivier.webp" width="1200" height="900" alt="Coffret de naissance thème Olivier : brosse, peigne, doudou, bavoir et lange au prénom, carte assortie" loading="lazy" decoding="async"><figcaption>Thème Olivier, sauge et or</figcaption></figure>
+<figure><img src="img/atelier/coffret-montgolfiere.webp" width="1200" height="900" alt="Coffret de naissance thème Montgolfière : brosse, peigne, doudou, bavoir et lange au prénom, carte assortie" loading="lazy" decoding="async"><figcaption>Thème Montgolfière, bleu ciel</figcaption></figure></div>
+<ul class="chips"><li>Brosse et peigne en bois</li><li>Doudou</li><li>Bavoir au prénom</li><li>Lange en mousseline au prénom</li><li>Carte de naissance assortie</li></ul>
+<button type="button" class="btn mcb2" data-m="Coffret bébé" data-t="coffret">Composer mon coffret</button></section>
 
 <section class="w" id="exclusif" aria-labelledby="t-ex"><div class="excl"><p class="eb">Sur mesure</p><h2 id="t-ex">Une création exclusive</h2>
 <p>Vous rêvez d’un modèle unique : vos fleurs, votre monogramme, une forme de découpe, un thème ? Je dessine une carte rien que pour vous et vous envoie la maquette avant toute fabrication.</p>
