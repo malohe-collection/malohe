@@ -291,7 +291,7 @@ function flacon(o,id){
 function noeud(o,id){
  var r=RUBANS[o.ruban],c1=r[0],c2=r[1],c3=r[2],s='';
  s+='<defs><linearGradient id="rb'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset=".55" stop-color="'+c2+'"/><stop offset="1" stop-color="'+c1+'"/></linearGradient></defs>';
- var y=13.6;
+ var y=19.6;
  // bande qui passe dans les fentes
  s+='<rect x="-7.4" y="'+(y-1.6)+'" width="14.8" height="3.2" rx=".3" fill="url(#rb'+id+')"/>';
  s+='<rect x="-7.4" y="'+(y-1.6)+'" width=".9" height="3.2" fill="#000" opacity=".16"/><rect x="6.5" y="'+(y-1.6)+'" width=".9" height="3.2" fill="#000" opacity=".16"/>';
@@ -333,7 +333,7 @@ function carte(M,o,id){
  if(t.m&&o.merci)s+='<text x="'+t.m[0]+'" y="'+t.m[1]+'" font-size="'+t.m[2]+'" text-anchor="middle" font-family="Jost,sans-serif" font-weight="500" letter-spacing=".08" fill="'+cS+'">'+esc(o.merci)+'</text>';
  if(t.trait)s+='<path d="M'+t.trait[0]+' '+t.trait[1]+'H'+t.trait[2]+'" stroke="'+cS+'" stroke-width=".3"/>';
  // flacon
- var k=M.k,top=M.cy-13.6*k;
+ var k=M.k,top=M.cy-19.6*k;
  s+='<g transform="translate('+M.cx+' '+top+') scale('+k+')">'+flacon(o,id)+noeud(o,id)+'</g>';
  return s+'</svg>';
 }
