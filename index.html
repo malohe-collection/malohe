@@ -454,8 +454,88 @@ footer .flegal a:hover,footer .flegal .flbtn:hover{color:var(--ink)}
 .vall{display:flex;justify-content:center;margin-top:16px}
 .vall button{appearance:none;font:inherit;font-weight:500;font-size:15.5px;min-height:50px;padding:0 28px;border-radius:99px;border:0;background:var(--ink);color:#fff;cursor:pointer}
 @media(min-width:900px){.vcc{flex-basis:200px}}
+</style><style id="entree-css">
+#entree{position:fixed;inset:0;z-index:9999;background:var(--bg,#fbfaf8);display:flex;flex-direction:column;padding:18px 16px 14px}
+html.sans-entree #entree{display:none}
+html:not(.sans-entree) body{overflow:hidden}
+#entree .en-top{display:flex;flex-direction:column;align-items:center;padding:4px 0 16px}
+#entree .en-logo{height:58px;width:auto}
+#entree .en-logo .arc{stroke:var(--brown,#8a6445)}#entree .en-logo .lf{fill:var(--ln,#7a5230)}
+#entree .en-nom{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:19px;letter-spacing:.42em;margin:4px -.42em 0 0;color:var(--ink,#1d1d1f)}
+#entree .en-duo{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#entree a.en-c{position:relative;overflow:hidden;display:block;color:#fff;border-radius:3px;text-decoration:none}
+#entree a.en-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+#entree .en-p img{object-position:50% 45%}
+#entree .en-a img{object-position:88% 45%}
+@media(hover:hover){#entree .en-p:hover img{transform:scale(1.03)}#entree .en-a:hover img{transform:scale(1.04)}}
+#entree a.en-c::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(180deg,rgba(25,18,12,0),rgba(25,18,12,.35) 45%,rgba(25,18,12,.66));pointer-events:none}
+#entree .t{position:absolute;left:44px;bottom:42px;z-index:2}
+#entree .ey{font-family:"Jost",system-ui,sans-serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;opacity:.92}
+#entree h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(40px,3.6vw,58px);line-height:1;margin:10px 0 18px;color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.25)}
+#entree .amp{font-family:"Jost",sans-serif;font-weight:300;font-size:.56em;vertical-align:.16em;margin:0 .06em}
+#entree .cta{display:inline-block;font-family:"Jost",system-ui,sans-serif;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;border-bottom:1px solid rgba(255,255,255,.85);padding-bottom:5px}
+#entree .en-pied{text-align:center;font-family:"Jost",system-ui,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted,#6e6e73);padding-top:12px}
+@media(max-width:700px){
+#entree .en-duo{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:10px}
+#entree .t{left:22px;bottom:22px}#entree h2{font-size:34px;margin:6px 0 12px}#entree .ey{font-size:9.5px}#entree .cta{font-size:10px}
+#entree .en-p img{object-position:50% 40%}#entree .en-pied{font-size:9px;padding-top:9px}}
+#entree{padding:0}
+#entree .en-bar{background:#efe8de;color:#6b5a48;text-align:center;font-family:"Jost",system-ui,sans-serif;font-size:11px;letter-spacing:.14em;padding:9px 12px;font-weight:400}
+#entree .en-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;height:84px;border-bottom:1px solid rgba(0,0,0,.08)}
+#entree .en-nav,#entree .en-ico{display:flex;gap:34px;font-family:"Jost",system-ui,sans-serif;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+#entree .en-nav a,#entree .en-ico a{color:var(--ink,#1d1d1f);text-decoration:none}
+#entree .en-ico{justify-self:end;gap:26px}
+#entree .en-brand{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink,#1d1d1f);text-decoration:none}
+#entree .en-brand .en-logo{height:44px}
+#entree .en-brand b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:20px;letter-spacing:.42em;margin-right:-.42em}
+#entree .en-burger,#entree .en-bag{display:none}
+#entree .en-duo{padding:16px}
+@media(max-width:700px){#entree .en-bar{font-size:9.5px;letter-spacing:.1em;padding:8px}
+#entree .en-head{padding:0 18px;height:64px;grid-template-columns:40px 1fr 40px}
+#entree .en-nav,#entree .en-ico{display:none}
+#entree .en-burger{display:block;width:22px;height:12px;border-top:1px solid var(--ink,#1d1d1f);border-bottom:1px solid var(--ink,#1d1d1f)}
+#entree .en-bag{display:block;justify-self:end;width:18px;height:20px;border:1px solid var(--ink,#1d1d1f);border-radius:2px 2px 3px 3px}
+#entree .en-brand .en-logo{height:32px}#entree .en-brand b{font-size:15px}
+#entree .en-duo{padding:10px}}
+#entree .en-head nav.en-nav{position:static;display:flex;gap:34px;margin:0;padding:0;background:none;border:0;box-shadow:none;justify-self:start}
+#entree .en-head .en-nav a,#entree .en-head .en-ico a{font-family:"Jost",system-ui,sans-serif!important;font-size:11.5px!important;letter-spacing:.2em!important;text-transform:uppercase;font-weight:400!important;padding:0!important;margin:0!important;background:none!important;color:var(--ink,#1d1d1f)!important;border-radius:0!important}
+@media(max-width:700px){#entree .en-head nav.en-nav{display:none}}
+#entree .en-nav a,#entree .en-ico a{white-space:nowrap}
+@media(min-width:701px) and (max-width:1100px){#entree .en-head{padding:0 22px}#entree .en-head nav.en-nav,#entree .en-ico{gap:18px}#entree .en-head .en-nav a,#entree .en-head .en-ico a{font-size:10.5px!important;letter-spacing:.12em!important}}
+@media(min-width:701px) and (max-width:900px){#entree .en-ico a[data-en="recherche"]{display:none}}
+</style>
+<script>try{if(location.hash)document.documentElement.classList.add("sans-entree")}catch(e){}</script><style id="univers-css">
+header nav a{font-family:"Jost",system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.18em;font-size:11.5px!important;font-weight:400!important}
+header .brand span{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.42em}
+.univers{display:flex;justify-content:center;gap:42px;padding:9px 16px 10px;border-top:1px solid rgba(0,0,0,.06);font-family:"Jost",system-ui,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+.univers a{color:var(--muted,#6e6e73);text-decoration:none;padding-bottom:4px;border-bottom:1px solid transparent}
+.univers a.on{color:var(--ink,#1d1d1f);border-bottom-color:var(--gold,#b98a55)}
+@media(hover:hover){.univers a:hover{color:var(--ink,#1d1d1f)}}
+@media(max-width:700px){.univers{gap:28px;font-size:10px;letter-spacing:.18em;padding:8px 10px 9px}}
 </style></head>
 <body>
+<div id="entree" role="dialog" aria-label="Bienvenue chez Malohe">
+<div class="en-bar">Livraison 5,90 € en France · Remise en main propre autour de Carvin</div>
+<div class="en-head"><nav class="en-nav"><a href="#top" data-en="site">Parfums &amp; beauté</a><a href="atelier.html" data-en="atelier">L’Atelier</a><a href="#apropos" data-en="apropos">À propos</a></nav>
+<span class="en-burger" aria-hidden="true"></span>
+<a class="en-brand" href="#top" data-en="site"><svg class="en-logo" viewBox="28 28 292 292"  role="img" aria-label="Logo Malohe" fill="none"><defs><linearGradient id="lgE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="0.5" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g1)"/></linearGradient></defs><path class="arc" d="M200 38A137 137 0 1 0 308 207" stroke-width="1.2" stroke-linecap="round"/><svg x="137" y="94" width="83" height="100" viewBox="0 0 180 215" overflow="visible"><path d="M110 18A81 81 0 1 0 62 171" stroke="url(#lgE)" stroke-width="2.6" stroke-linecap="round"/><path d="M11 20H47L109 172H77Z" fill="url(#lgE)"/><path class="lf" d="M85.3 172L88.7 172L140.4 20L137 20Z"/><rect class="lf" x="137" y="20" width="8" height="152"/><path class="lf" d="M120 168.8H175V172H120Z"/></svg></svg><b>MALOHE</b></a>
+<div class="en-ico"><a href="#top" data-en="recherche">Rechercher</a><a href="#top" data-en="panier">Panier (0)</a></div>
+<a class="en-bag" href="#top" data-en="panier" aria-label="Panier"></a></div>
+<div class="en-duo">
+<a class="en-c en-p" href="#top"><img src="img/accueil/parfums.webp" width="1800" height="1295" alt="Extraits de parfum Olfazeta Luxury en vue du dessus" fetchpriority="high" decoding="async"><div class="t"><div class="ey">La collection</div><h2>Parfums <span class="amp">&amp;</span> beauté</h2><span class="cta">Découvrir</span></div></a>
+<a class="en-c en-a" href="atelier.html"><img src="img/accueil/atelier.webp?v=2" width="1200" height="900" alt="Coffret naissance personnalisé de l’Atelier Malohe" decoding="async"><div class="t"><div class="ey">Créations personnalisées</div><h2>L’Atelier</h2><span class="cta">Personnaliser</span></div></a>
+</div>
+</div>
+<script>(function(){var g=document.getElementById("entree");function ok(){try{sessionStorage.setItem("malohe_entree","1")}catch(e){}}
+function entrer(){ok();document.documentElement.classList.add("sans-entree")}
+g.querySelector(".en-p").addEventListener("click",function(e){e.preventDefault();entrer();window.scrollTo(0,0)});
+g.querySelector(".en-a").addEventListener("click",ok);
+g.querySelectorAll("[data-en]").forEach(function(a){a.addEventListener("click",function(e){var k=a.getAttribute("data-en");if(k==="atelier"){ok();return}
+e.preventDefault();entrer();
+if(k==="apropos"){var s=document.getElementById("apropos");if(s)s.scrollIntoView()}
+else if(k==="recherche"){window.scrollTo(0,0);var b=document.getElementById("hsearch");if(b)b.click()}
+else if(k==="panier"){window.scrollTo(0,0);var c=document.getElementById("openCart");if(c)c.click()}
+else window.scrollTo(0,0)})});})();</script>
 <a class="skip" href="#catalogue">Aller au catalogue</a>
 <style>.card{position:relative}.card::after{content:"Chogan";position:absolute;top:12px;left:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:rgba(255,255,255,.88);padding:3px 9px;border-radius:99px;pointer-events:none}.faq{max-width:760px;margin:34px auto 0;display:grid;gap:10px;text-align:left}.faq details{background:var(--bg2);border-radius:20px;padding:0 22px}.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}.faq details[open] summary::after{content:"–"}.faq p{margin:0 0 18px;color:var(--muted);font-size:16px;line-height:1.55}</style><a class="skip" href="#catalogue">Aller au catalogue</a>
 
@@ -463,7 +543,7 @@ footer .flegal a:hover,footer .flegal .flbtn:hover{color:var(--ink)}
 <a class="brand" href="#top" data-go><svg class="mono" viewBox="-8 0 190 215" style="height:34px" aria-hidden="true" fill="none"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="0.5" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g1)"/></linearGradient></defs><path d="M110 18A81 81 0 1 0 62 171" stroke="url(#lg2)" stroke-width="2.6" stroke-linecap="round"/><path d="M11 20H47L109 172H77Z" fill="url(#lg2)"/><path class="lf" d="M85.3 172L88.7 172L140.4 20L137 20Z"/><rect class="lf" x="137" y="20" width="8" height="152"/><path class="lf" d="M120 168.8H175V172H120Z"/></svg><span>MALOHE</span></a>
 <nav aria-label="Navigation principale"><a href="#fetes" data-go class="pfnav">Noël</a><a href="#catalogue" data-go>Catalogue</a><a href="#luxury" data-go>Luxury</a><a href="#commander" data-go>Commander</a><a href="#faq" data-go>FAQ</a><a href="#contact" data-go>Contact</a></nav>
 <div class="hact"><button class="hsearch" id="hsearch" type="button" aria-label="Rechercher un produit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></button><button class="cartbtn" id="openCart" type="button" aria-label="Ouvrir ma sélection"><svg class="cbag" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.1 11.2a1.5 1.5 0 0 1-1.5 1.3H7.6a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b class="cbl">Ma sélection</b> <span id="count">0</span></button></div>
-</div></header>
+</div><div class="univers" role="navigation" aria-label="Univers"><a class="on" href="#top" data-go aria-current="page">Parfums &amp; beauté</a><a href="atelier.html">L’Atelier</a></div></header>
 <main id="top">
 <section class="hnoel" aria-labelledby="hnoel-t">
 <div class="hn-in">
@@ -626,12 +706,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="logo-box"><svg class="logo" viewBox="28 28 292 292" style="height:260px" role="img" aria-label="Logo Malohe" fill="none"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="0.5" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g1)"/></linearGradient></defs><path class="arc" d="M200 38A137 137 0 1 0 308 207" stroke-width="1.2" stroke-linecap="round"/><svg x="137" y="94" width="83" height="100" viewBox="0 0 180 215" overflow="visible"><path d="M110 18A81 81 0 1 0 62 171" stroke="url(#lg1)" stroke-width="2.6" stroke-linecap="round"/><path d="M11 20H47L109 172H77Z" fill="url(#lg1)"/><path class="lf" d="M85.3 172L88.7 172L140.4 20L137 20Z"/><rect class="lf" x="137" y="20" width="8" height="152"/><path class="lf" d="M120 168.8H175V172H120Z"/></svg><text x="185.5" y="224" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="25" letter-spacing="19">MALOHE</text></svg></div>
 <div>
 <div class="eyebrow rv">Malohe</div>
-<h2 class="rv">Une sélection pensée pour votre quotidien.</h2>
+<h2 class="rv">Parfums choisis, créations faites main.</h2>
 <ul class="points">
 <li class="rv"><b>Consultante indépendante Chogan.</b> Je vous accompagne dans le choix de vos produits, avec des conseils adaptés à vos envies.</li>
-<li class="rv"><b>Qui suis-je.</b> Malohe est mon enseigne de consultante indépendante Chogan. Je ne représente pas la marque elle-même : je sélectionne les produits, je vous conseille et je reste disponible avant comme après votre achat.</li>
+<li class="rv"><b>Qui suis-je.</b> Malohe réunit deux activités. Comme consultante indépendante Chogan, je sélectionne les produits et je vous conseille, sans représenter la marque elle-même. Dans mon atelier, je crée aussi des papeteries et des cadeaux personnalisés. Dans les deux cas, je reste disponible avant comme après votre commande.</li>
 <li class="rv"><b>Une large sélection.</b> Parfums pour elle, pour lui et mixtes, brumes, maquillage, soins et parfums d’ambiance.</li>
-<li class="rv"><b>Un paiement simple.</b> En ligne, par carte bancaire, Apple Pay ou Google Pay.</li>
+<li class="rv"><b>L’Atelier, créations personnalisées.</b> Cartes souvenir parfumées pour vos invités, faire-part de mariage et de naissance, coffrets naissance : chaque création est réalisée à la main, à vos couleurs. Je vous envoie une maquette sous 48 h et je ne fabrique qu’après votre validation.</li>
+<li class="rv"><b>Un paiement simple.</b> Les produits de la collection se règlent en ligne, par carte bancaire, Apple Pay ou Google Pay. Les créations de l’Atelier se commandent sur demande, après validation de la maquette.</li>
 </ul>
 </div>
 </div></section>
@@ -650,7 +731,7 @@ document.querySelectorAll('.luxrow figure').forEach(function(f){var im=f.querySe
  var fc=f.querySelector('figcaption');if(fc){var s=document.createElement('span');s.className='lxgo';s.textContent='Voir les parfums →';fc.appendChild(s)}});
 document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('.luxrow img');if(!im||Z)return;e.preventDefault();e.stopImmediatePropagation();go()},true);
 document.addEventListener('keydown',function(e){var im=e.target.closest&&e.target.closest('.luxrow img');if(!im||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();e.stopImmediatePropagation();go()},true)})();</script><footer><div class="wrap"><svg class="logo" viewBox="28 28 292 292" style="height:140px" role="img" aria-label="Logo Malohe" fill="none"><defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="0.5" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g1)"/></linearGradient></defs><path class="arc" d="M200 38A137 137 0 1 0 308 207" stroke-width="1.2" stroke-linecap="round"/><svg x="137" y="94" width="83" height="100" viewBox="0 0 180 215" overflow="visible"><path d="M110 18A81 81 0 1 0 62 171" stroke="url(#lg3)" stroke-width="2.6" stroke-linecap="round"/><path d="M11 20H47L109 172H77Z" fill="url(#lg3)"/><path class="lf" d="M85.3 172L88.7 172L140.4 20L137 20Z"/><rect class="lf" x="137" y="20" width="8" height="152"/><path class="lf" d="M120 168.8H175V172H120Z"/></svg><text x="185.5" y="224" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="25" letter-spacing="19">MALOHE</text></svg><div>© 2026 Malohe, consultante indépendante Chogan, distincte de la marque · Prix en euros, TVA non applicable (article 293 B du CGI). Le prix appliqué est celui affiché au moment de la commande.</div>
-<div class="flinks"><a href="#catalogue" data-go>Catalogue</a><a href="#luxury" data-go>Luxury</a><a href="#commander" data-go>Commander</a><a href="#faq" data-go>FAQ</a><a href="#contact" data-go>Contact</a><a href="https://www.instagram.com/malohe.collection/" target="_blank" rel="noopener">Instagram</a></div><nav class="flinks flegal" aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">Conditions générales de vente</a><a href="confidentialite.html">Confidentialité et cookies</a><a href="retractation.html">Renoncer au contrat ici</a><button type="button" id="effacer-donnees" class="flbtn">Effacer mes données enregistrées sur cet appareil</button></nav>
+<div class="flinks"><a href="#catalogue" data-go>Catalogue</a><a href="#luxury" data-go>Luxury</a><a href="atelier.html">L’Atelier</a><a href="#commander" data-go>Commander</a><a href="#faq" data-go>FAQ</a><a href="#contact" data-go>Contact</a><a href="https://www.instagram.com/malohe.collection/" target="_blank" rel="noopener">Instagram</a></div><nav class="flinks flegal" aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">Conditions générales de vente</a><a href="confidentialite.html">Confidentialité et cookies</a><a href="retractation.html">Renoncer au contrat ici</a><button type="button" id="effacer-donnees" class="flbtn">Effacer mes données enregistrées sur cet appareil</button></nav>
 <div>Chogan, Olfazeta et les autres marques citées, ainsi que les visuels des produits, appartiennent à leurs propriétaires. Malohe est une activité indépendante, distincte de la marque.</div></div></footer>
 
 <button class="mbar" id="mbar" type="button" aria-label="Ouvrir ma sélection"><span id="mcount">0 article</span><span id="mtotal">0,00 €</span><span>Voir ma sélection</span></button>
@@ -905,15 +986,15 @@ var LIV=[[100000, 5.9]];function shipBase(x){x=Math.round(x*100)/100;if(x<=0)ret
 document.querySelectorAll('input[name="cmode"]').forEach(function(r){r.addEventListener('change',function(){$('#caddr').hidden=!homeDel();$('#caddrerr').hidden=true;renderCart()})});['#crue','#ccompl','#ccp','#cville'].forEach(function(q){var n=$(q);n.addEventListener('input',function(){buildMsg();if(addrOk())$('#caddrerr').hidden=true})});document.addEventListener('click',function(e){var b=e.target.closest('#mailBtn,#waBtn,#igBtn,#copy');if(!b||!Object.keys(cart).length||addrOk())return;e.preventDefault();e.stopImmediatePropagation();$('#caddrerr').hidden=false;var f=['#crue','#ccp','#cville'].map(function(q){return $(q)}).filter(function(n){return !n.value.trim()||(n.id==='ccp'&&!/^\d{5}$/.test(n.value.trim()))})[0]||$('#crue');f.focus();f.scrollIntoView({block:'center',behavior:'smooth'});toast('Adresse de livraison à compléter')},true);['#cname','#ccontact','#cnote'].forEach(function(q){var n=$(q);n.addEventListener('input',buildMsg);n.addEventListener('change',buildMsg)});
 $('#igBtn').addEventListener('click',function(e){if(!$('#msg').value){e.preventDefault();return}try{navigator.clipboard.writeText($('#msg').value);toast('Message copié, collez-le dans la conversation')}catch(x){}});
 function __cartOpen(r){var c=null,k=-1;D.cards.some(function(x){var j=-1;x.v.some(function(v,n){if(v.r===r){j=n;return true}});if(j>-1){c=x;k=j;return true}});if(!c)return;closeCart();setTimeout(function(){openP(c);setTimeout(function(){var b=document.querySelectorAll('#pvars .var')[k];if(b)b.click()},60)},280)}
-function renderCart(){var ids=Object.keys(cart),items=$('#items');items.textContent='';var sum=0,cnt=0;
+/* 19/12/2026 : créations de l'Atelier (ligne « at ») */function __atLigne(i,id,r){if(i.ph){var th=el('img','cth');th.src=i.ph;th.alt='';r.appendChild(th)}var l=el('div','cinfo'),go=function(){location.href='atelier.html'+(i.u&&i.u.indexOf('#')>0?i.u.slice(i.u.indexOf('#')):'')};var ct=el('div','t go',i.t);ct.onclick=go;l.appendChild(ct);l.appendChild(el('div','l',(i.l?i.l+' · ':'')+eur(i.p)));l.appendChild(el('div','ref',(i.o&&i.o.nr?'Création personnalisée':'Atelier')+' · quantité '+i.q));var md=el('button','rm','Modifier dans l’Atelier');md.type='button';md.onclick=go;l.appendChild(md);r.appendChild(l);var rt=el('div','rt');rt.appendChild(el('strong',null,eur(i.p*i.q)));var rm=el('button','rm','Retirer');rm.type='button';rm.onclick=function(){delete cart[id];save();renderCart()};rt.appendChild(rm);r.appendChild(rt)}function __atNote(items){var n=Object.keys(cart).some(function(k){return cart[k].at});if(!n)return;var p=el('p','cpayinfo','Créations de l’Atelier : fabrication 5 jours (cartes souvenir : à la main, délai selon la quantité), puis livraison. Les articles personnalisés ne peuvent pas être repris (pas de droit de rétractation, art. L221-28 3°).');items.appendChild(p)}function renderCart(){var ids=Object.keys(cart),items=$('#items');items.textContent='';var sum=0,cnt=0;
  ids.forEach(function(id){var i=cart[id];sum+=i.p*i.q;cnt+=i.q;var nt=splitNum(i.t);
-  var r=el('div','item');if(i.im&&D.imgs[i.im]){var th=el('img','cth');th.src=D.imgs[i.im];th.alt='Voir la fiche '+i.t;th.setAttribute('role','button');th.tabIndex=0;th.className+=' go';th.onclick=function(){__cartOpen(i.r)};th.onkeydown=function(e){if(e.key==='Enter'){__cartOpen(i.r)}};r.appendChild(th)}
+  var r=el('div','item');if(i.at){__atLigne(i,id,r);items.appendChild(r);return}if(i.im&&D.imgs[i.im]){var th=el('img','cth');th.src=D.imgs[i.im];th.alt='Voir la fiche '+i.t;th.setAttribute('role','button');th.tabIndex=0;th.className+=' go';th.onclick=function(){__cartOpen(i.r)};th.onkeydown=function(e){if(e.key==='Enter'){__cartOpen(i.r)}};r.appendChild(th)}
   var l=el('div','cinfo');var ct=el('div','t go',nt.n?nt.t+' · n°'+nt.n:i.t);ct.onclick=function(){__cartOpen(i.r)};l.appendChild(ct);l.appendChild(el('div','l',i.l+' · '+eur(i.p)));if(i.r)l.appendChild(el('div','ref','Réf. '+i.r));
   var q=el('div','qty');var m=el('button',null,'−');m.type='button';m.setAttribute('aria-label','Retirer un '+i.t);var p=el('button',null,'+');p.type='button';p.setAttribute('aria-label','Ajouter un '+i.t);
   m.onclick=function(){i.q--;if(i.q<=0)delete cart[id];save();renderCart()};p.onclick=function(){i.q++;save();renderCart()};
   q.appendChild(m);q.appendChild(el('span',null,String(i.q)));q.appendChild(p);l.appendChild(q);r.appendChild(l);
   var rt=el('div','rt');rt.appendChild(el('strong',null,eur(i.p*i.q)));var rm=el('button','rm','Retirer');rm.type='button';rm.onclick=function(){delete cart[id];save();renderCart()};rt.appendChild(rm);r.appendChild(rt);items.appendChild(r)});
- if(window.__promoRows)window.__promoRows(cart,items,el);if(!ids.length)items.appendChild(el('p','cempty','Votre sélection est vide. Ajoutez des produits depuis le catalogue.'));
+ __atNote(items);if(window.__promoRows)window.__promoRows(cart,items,el);if(!ids.length)items.appendChild(el('p','cempty','Votre sélection est vide. Ajoutez des produits depuis le catalogue.'));
  $('#csub').textContent=cnt?cnt+(cnt>1?' articles':' article'):'Votre panier est vide';$('#subtotal').textContent=eur(sum);
  $('#shiplab').textContent=homeDel()?'Livraison':'Remise en main propre';$('#ship').textContent=sum>0?(ship(sum)?eur(ship(sum)):(homeDel()?'Offerte':'Sans frais')):'—';$('#shiphint').textContent=shipHint(sum);$('#shiphint').hidden=!shipHint(sum);$('#total').textContent=eur(sum+ship(sum));if(window.__etuiHint)window.__etuiHint(cart);try{dv2Up(sum)}catch(e){}$('#count').textContent=String(cnt);mbarUpd(cnt,sum);buildMsg()}
 var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1600)}
@@ -2106,7 +2187,7 @@ b.addEventListener('click',function(){var c=cart(),ks=Object.keys(c);er.hidden=t
  if(dom&&!(v('crue')&&/^\d{5}$/.test(v('ccp'))&&v('cville'))){g('caddrerr').hidden=false;var f=['crue','ccp','cville'].map(g).filter(function(n){return !n.value.trim()||(n.id==='ccp'&&!/^\d{5}$/.test(n.value.trim()))})[0]||g('crue');f.focus();return}
  if(!cb.checked){err('Cochez la case pour accepter les conditions générales de vente.');cb.focus();return}
  var t0=b.textContent;b.disabled=true;b.textContent='Ouverture du paiement sécurisé…';
- var body={items:ks.map(function(k){return{r:k,q:c[k].q}}),mode:dom?'dom':'main',nom:v('cname'),contact:v('ccontact'),rue:v('crue'),compl:v('ccompl'),cp:v('ccp'),ville:v('cville'),note:v('cnote'),
+ var body={items:ks.map(function(k){var x=c[k];return x.at?{r:x.r,q:x.q,o:x.o,d:x.d,u:x.u}:{r:k,q:x.q}}),mode:dom?'dom':'main',nom:v('cname'),contact:v('ccontact'),rue:v('crue'),compl:v('ccompl'),cp:v('ccp'),ville:v('cville'),note:v('cnote'),
   cadeaux:(window.__promoLines?window.__promoLines(c):[]).join('\n').slice(0,480),cgv:true};
  fetch(W+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
  .then(function(x){return x.json().catch(function(){return{}}).then(function(j){if(x.ok&&j.url){location.href=j.url;return}throw new Error(j.error||'')})})
@@ -2203,5 +2284,6 @@ header .hprog{display:none!important}
 #pfdeals .ph{position:relative;aspect-ratio:1;background:#f5f1eb;border-radius:14px;margin:8px 8px 0;overflow:hidden}
 #pfdeals .ph img{position:absolute;top:20%;left:14%;width:72%;height:70%;padding:0;object-fit:contain;mix-blend-mode:multiply}
 </style>
-</body>
+<script>(function(){function retour(e){e.preventDefault();try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}document.documentElement.classList.remove("sans-entree");window.scrollTo(0,0)}
+var b=document.querySelector("header a.brand");if(b){b.removeAttribute("data-go");b.setAttribute("href","./");b.setAttribute("title","Retour à l’accueil");b.addEventListener("click",retour,true)}})();</script></body>
 </html>
