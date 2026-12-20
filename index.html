@@ -1004,7 +1004,7 @@ function __cartOpen(r){var c=null,k=-1;D.cards.some(function(x){var j=-1;x.v.som
 var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1600)}
 var opener;
 function openCart(){opener=document.activeElement;$('#cart').classList.add('open');document.body.classList.add('lock');$('#veil').classList.add('open');$('#closeCart').focus()}
-function closeCart(){document.documentElement.classList.remove('vers-panier');$('#cart').classList.remove('open');document.body.classList.remove('lock');$('#veil').classList.remove('open');if(opener&&opener.focus)opener.focus()}
+function closeCart(){var retourAtelier=document.documentElement.classList.contains('vers-panier')&&/\/atelier\.html/.test(document.referrer||'');if(retourAtelier){if(history.length>1)history.back();else location.href='atelier.html';return}document.documentElement.classList.remove('vers-panier');$('#cart').classList.remove('open');document.body.classList.remove('lock');$('#veil').classList.remove('open');if(opener&&opener.focus)opener.focus()}
 $('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#veil').onclick=closeCart;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('#pm').classList.contains('open'))closeP();else if($('#cart').classList.contains('open'))closeCart()}});$('#pclose').onclick=closeP;$('#pveil').onclick=closeP;$('#mbar').onclick=openCart;
 $('#clear').onclick=function(){cart={};save();renderCart()};
