@@ -386,9 +386,9 @@ canvas.vg{display:none}.gmc,.mods button{position:relative}.ph>canvas.vg{display
 <div class="pane" id="p-flacon" role="tabpanel" aria-labelledby="t-flacon" hidden><p class="et">Étape 4 sur 5<b>Le flacon et son bouchon</b></p><div class="fls" id="o-fl"></div></div>
 <div class="pane" id="p-commande" role="tabpanel" aria-labelledby="t-commande" hidden><p class="et">Étape 5 sur 5<b>Quantité, parfum et envoi</b></p>
 <div class="qty"><button type="button" id="qm" aria-label="Moins 10">−</button><input id="cq" type="number" min="6" max="999" value="" placeholder="Qté" inputmode="numeric" aria-label="Nombre de cartes (6 minimum)"><button type="button" id="qp" aria-label="Plus 10">+</button></div>
-<div class="pf"><input id="cp" placeholder="N° du parfum (facultatif)" aria-label="Numéro du parfum" aria-describedby="cpm" autocomplete="off">
+<div class="pf"><input id="cp" placeholder="N° du parfum" aria-label="Numéro du parfum" aria-describedby="cpm" autocomplete="off">
 <p class="pfm" id="cpm" aria-live="polite"></p><a class="lpdf" href="https://malohe-collection.fr/Malohe-Choix-du-parfum.pdf" target="_blank" rel="noopener">Voir la liste des parfums (PDF)</a></div>
-<p class="fn" id="cerr" role="alert" hidden style="color:#a33a2f">Indiquez les deux prénoms (étape 2).</p><p class="fn" id="qerr" role="alert" hidden style="color:#a33a2f">Indiquez le nombre de cartes (6 minimum).</p><p class="lb">Vos choix · <b>touchez pour modifier</b></p><div class="res" id="res" aria-label="Vos choix"></div></div>
+<p class="fn" id="cerr" role="alert" hidden style="color:#a33a2f">Indiquez les deux prénoms (étape 2).</p><p class="fn" id="qerr" role="alert" hidden style="color:#a33a2f">Indiquez le nombre de cartes (6 minimum).</p><p class="fn" id="perr" role="alert" hidden style="color:#a33a2f">Indiquez le numéro du parfum (voir la liste des parfums).</p><p class="lb">Vos choix · <b>touchez pour modifier</b></p><div class="res" id="res" aria-label="Vos choix"></div></div>
 <div class="pnav"><button type="button" id="pprev" hidden>Retour</button><button type="button" id="pnext">Suivant</button></div>
 <div class="tot" hidden><div><small id="tl">Indiquez le nombre de cartes</small><b id="tv"></b></div><button type="button" class="btn" id="cgo">Vérifier et ajouter</button></div>
 <p class="delais">Fabriquée à la main, délai selon la quantité · paiement sécurisé · 6 cartes minimum par parfum · <a href="mailto:contact.malohe@gmail.com?subject=Atelier%20Malohe%20%3A%20demande%20particuli%C3%A8re">une demande particulière ?</a></p>
@@ -988,7 +988,7 @@ document.querySelectorAll('a[href="#creer"]').forEach(function(l){l.addEventList
 ['foil','ruban','papier'].forEach(dots);texs();pols();fls();regle();grid();mods();draw(false);vignettes();
 var pt;['c1','c2','cd','cm'].forEach(function(i){$(i).addEventListener('input',function(){draw(false);if(i==='c1'||i==='c2'){clearTimeout(pt);pt=setTimeout(pols,200)}})});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw(false);ajuster($('gm'));ajuster($('mods'));VC={};vignettes()});
-$('cq').addEventListener('input',prix);$('cq').addEventListener('change',function(){if(qOk())$('cq').value=q();prix()});$('cp').addEventListener('input',function(){msgParfum($('cpm'),$('cp').value);prix()});
+$('cq').addEventListener('input',prix);$('cq').addEventListener('change',function(){if(qOk())$('cq').value=q();prix()});$('cp').addEventListener('input',function(){$('perr').hidden=true;msgParfum($('cpm'),$('cp').value);prix()});
 $('qm').addEventListener('click',function(){$('cq').value=qOk()?Math.max(6,q()-10):6;prix()});$('qp').addEventListener('click',function(){$('cq').value=qOk()?Math.min(999,q()+10):10;prix()});
 // lien qui rouvre la carte telle que le client l'a réglée (adresse du site, même depuis un aperçu)
 var CLES={m:'m',p1:'c1',p2:'c2',d:'cd',mot:'cm',pf:'cp'};
@@ -1009,7 +1009,7 @@ function details(){var p=prix(),v=val(),nm=L.filter(function(x){return x[0]===o.
 // 19/12 : paiement direct : récapitulatif commun (atelier_panier_1219.py), 2 cases, puis « Ma sélection »
 $('cgo').addEventListener('click',function(){if(!qOk()){onglet('commande');$('qerr').hidden=false;$('cq').focus();return}
  var p1=$('c1').value.trim(),p2=$('c2').value.trim();if(!p1||!p2){onglet('texte');$('cerr').hidden=false;$((p1?'c2':'c1')).focus();return}$('cerr').hidden=true;$('qerr').hidden=true;
- var pr=etoiles($('cp').value);if(pr.e<0){onglet('commande');$('cp').focus();return}if(!window.ATP)return;
+ var pr=etoiles($('cp').value);if(!pr.n){onglet('commande');$('perr').hidden=false;$('cp').focus();return}$('perr').hidden=true;if(pr.e<0){onglet('commande');$('cp').focus();return}if(!window.ATP)return;
  var r=details(),n=q(),oo={m:o.m,p1:p1,p2:p2,d:$('cd').value,mot:$('cm').hidden?'':$('cm').value.trim(),pf:pr.n||''};
  ['police','foil','flacon','bouchon','ruban','papier','texture','coins'].forEach(function(k){oo[k]=String(o[k])});
  ATP.ouvrir({titre:'Carte souvenir · '+r.nm,fab:'Fabriquée à la main, délai selon la quantité, puis livraison',big:p1+' & '+p2,bigl:'Prénoms',bigk:'des prénoms',vis:'<div>'+carte(MOD[o.m],val(),'R')+'</div>',apres:function(v){ajuster(v)},
