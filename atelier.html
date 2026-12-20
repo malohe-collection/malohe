@@ -460,9 +460,8 @@ canvas.vg{display:none}.gmc,.mods button{position:relative}.ph>canvas.vg{display
 <div class="cpa" role="tabpanel" hidden><p class="et">Étape 5 sur 5<b>Votre commande</b></p>
 <div class="cqty"><button type="button" id="kqm" aria-label="Un coffret de moins">−</button><input id="kq" type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="Nombre de coffrets"><button type="button" id="kqp" aria-label="Un coffret de plus">+</button></div>
 <textarea id="kpx" rows="2" placeholder="Une précision ? (date de livraison souhaitée, message…)" aria-label="Précisions"></textarea>
-<p class="fn" id="kerr" role="alert" hidden style="color:#a33a2f"></p>
 <dl class="cres" id="kres"></dl></div>
-<div class="cnav"><button type="button" id="kprev" hidden>Retour</button><button type="button" id="knext">Suivant</button></div>
+<p class="fn" id="kerr" role="alert" hidden style="color:#a33a2f;margin:10px 0 0"></p><div class="cnav"><button type="button" id="kprev" hidden>Retour</button><button type="button" id="knext">Suivant</button></div>
 <div class="ctot"><small id="ktl"></small><b id="ktv"></b></div>
 <p class="cfin">Fabrication 5 jours, puis livraison · personnalisation comprise · paiement sécurisé · <a href="mailto:contact.malohe@gmail.com?subject=Atelier%20Malohe%20%3A%20demande%20particuli%C3%A8re">une demande particulière ?</a></p>
 </div></div></section>
@@ -1392,7 +1391,7 @@ function etape(n){P=n;vus[n]=1;var ps=box.querySelectorAll('.cpa'),ts=box.queryS
 box.querySelectorAll('.ctb button').forEach(function(b){b.addEventListener('click',function(){etape(+b.getAttribute('data-p'));voir()})});
 function voir(){if(innerWidth>820)return;var t=box.querySelector('.ctb'),st=box.querySelector('.cst'),y=t.getBoundingClientRect().top+scrollY-st.offsetHeight-4;if(Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:'smooth'})}
 $('kprev').addEventListener('click',function(){etape(Math.max(0,P-1));voir()});
-$('knext').addEventListener('click',function(){if(P<4){etape(P+1);voir();return}envoyer()});
+$('knext').addEventListener('click',function(){if(P===2&&!S.p.trim()){err('Indiquez le prénom de bébé pour continuer (« Léa » n’est qu’un exemple).',$('kpr'));return}if(P<4){etape(P+1);voir();return}envoyer()});
 $('kpr').addEventListener('input',function(){S.p=this.value;S.vr=0;apercu();res();var bs=$('ke').querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].textContent=nom();bs=$('keb').querySelectorAll('.en');for(i=0;i<bs.length;i++)bs[i].textContent=nom();brBoutons()});
 $('kq').addEventListener('input',function(){tot();res()});
 $('kqm').addEventListener('click',function(){$('kq').value=Math.max(1,(parseInt($('kq').value,10)||1)-1);tot();res()});
@@ -1401,7 +1400,7 @@ $('kimg').addEventListener('load',apercu);addEventListener('resize',apercu);
 function err(m,el){var e=$('kerr');e.textContent=m;e.hidden=false;if(el)el.focus()}
 // 19/12 : paiement direct (atelier_panier_1219.py) : récapitulatif, 2 cases, puis ajout à « Ma sélection »
 function envoyer(){
- if(!S.p.trim()){etape(2);$('kpr').focus();return}if(!window.ATP)return;
+ if(!S.p.trim()){etape(2);voir();err('Indiquez le prénom de bébé pour continuer (« Léa » n’est qu’un exemple).',$('kpr'));return}if(!window.ATP){err('La sélection ne s’est pas chargée : rechargez la page.');return}
  var f=g(K.f,S.f),c=g(K.c,S.c),sac=g(K.s,S.s),px=$('kpx').value.trim().slice(0,160),L=lignes().filter(function(l){return l[0]!=='Quantité'});
  if(px)L.push(['Précisions',px]);
  var src=phBrode()||'img/atelier/coffret-'+S.f+'-'+S.c+'-vierge-'+S.s+'.webp',vu=(window.COFIMG||{})[src]||src;
