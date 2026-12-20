@@ -458,7 +458,6 @@ canvas.vg{display:none}.gmc,.mods button{position:relative}.ph>canvas.vg{display
 <div class="cpa" role="tabpanel" hidden><p class="et">Étape 3 sur 5<b>Le prénom et l’écriture</b></p><input id="kpr" maxlength="14" placeholder="Prénom de bébé" aria-label="Prénom de bébé" autocomplete="off" autocapitalize="words"><div class="cops c2" id="ke" role="group" aria-label="Écriture"></div></div>
 <div class="cpa" role="tabpanel" hidden><p class="et">Étape 4 sur 5<b>La finition du prénom</b></p><div class="cops c2" id="kbr" role="group" aria-label="Finition du prénom"></div><p class="cfin" id="kbrn" hidden></p><p class="et ks" id="kebt" hidden>L’écriture brodée</p><div class="cops c2" id="keb" role="group" aria-label="Écriture brodée" hidden></div><p class="et ks" id="klt">La couleur du prénom</p><div class="cops c2" id="kl"></div><div class="cops c2" id="kfi" hidden></div><p class="cfin" id="kbv" hidden>Sur la brosse en bois, le prénom est posé en vinyle adhésif permanent.</p><details class="cdet" id="kdet"><summary>Une couleur différente selon la pièce ?</summary><p class="cfin" style="margin:6px 0 0">Couleur du prénom sur chaque pièce :</p><div id="kle" class="cels"></div></details></div>
 <div class="cpa" role="tabpanel" hidden><p class="et">Étape 5 sur 5<b>Votre commande</b></p>
-<label>Date de naissance (facultatif)<input id="kdn" type="date"></label>
 <div class="cqty"><button type="button" id="kqm" aria-label="Un coffret de moins">−</button><input id="kq" type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="Nombre de coffrets"><button type="button" id="kqp" aria-label="Un coffret de plus">+</button></div>
 <textarea id="kpx" rows="2" placeholder="Une précision ? (date de livraison souhaitée, message…)" aria-label="Précisions"></textarea>
 <p class="fn" id="kerr" role="alert" hidden style="color:#a33a2f"></p>
@@ -1326,19 +1325,20 @@ function brTc(s){return s.trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|[
 function brPiece(o,r){var w=r[2],h=r[3],A=new Uint8ClampedArray(w*h),L=new Uint8ClampedArray(w*h),d=o.d,W=o.W;
  for(var y=0;y<h;y++)for(var x=0;x<w;x++){var i=((r[1]+y)*W+r[0]+x)*4,k=y*w+x;L[k]=d[i];A[k]=d[i+3]}return {w:w,h:h,A:A,L:L}}
 function brProf(p){var w=p.w,h=p.h;p.Lf=new Int32Array(h);p.Rt=new Int32Array(h);for(var y=0;y<h;y++){var l=1e6,r=-1e6;for(var x=0;x<w;x++)if(p.A[y*w+x]>76){if(l>x)l=x;r=x}p.Lf[y]=l;p.Rt[y]=r}}
-function brAssembler(o,nom){var J=o.j,xh=J.xh,sc=J.sc,gap=sc?-0.07*xh:0.10*xh,it=[],x=0,pr=null;o.gc=o.gc||{};
+function brAssembler(o,nom){var J=o.j,xh=J.xh,sc=J.sc,gap=sc?-0.07*xh:0.10*xh,it=[],x=0,pr=null;o.gc=o.gc||{};// 20/12 : après une capitale, contact sur toute la hauteur + 0,10 x-height ; accents à 0,12 x-height au moins
  for(var k=0;k<nom.length;k++){var ch=nom[k];if(ch===' '){x+=0.45*xh;pr=null;continue}
   var c=(k===0||nom[k-1]===' '||nom[k-1]==='-')?ch.toUpperCase():ch.toLowerCase(),r=J.g[c];if(!r)continue;
   var p=o.gc[c];if(!p){p=o.gc[c]=brPiece(o,r);p.b=r[4];brProf(p)}
   var top=Math.round(-(p.h-p.b)),px=x;
-  if(pr){var best=-1e9,y0=Math.max(pr.t,top),y1=Math.min(pr.t+pr.p.h,top+p.h);
-   for(var yy=y0;yy<y1;yy++){if(sc&&(yy<-xh*1.05||yy>0))continue;var rr=pr.p.Rt[yy-pr.t],ll=p.Lf[yy-top];if(rr<-1e5||ll>1e5)continue;if(pr.x+rr-ll>best)best=pr.x+rr-ll}
-   px=best>-1e9?best+gap:pr.x+pr.p.w+gap;if(!sc)px=Math.max(px,pr.x+0.25*pr.p.w)}
-  px=Math.round(px);it.push({p:p,x:px,t:top});pr={p:p,x:px,t:top};x=px+p.w}
+  if(pr){var cap=sc&&pr.c!==pr.c.toLowerCase(),best=-1e9,bo=-1e9,y0=Math.max(pr.t,top),y1=Math.min(pr.t+pr.p.h,top+p.h);
+   for(var yy=y0;yy<y1;yy++){var rr=pr.p.Rt[yy-pr.t],ll=p.Lf[yy-top];if(rr<-1e5||ll>1e5)continue;var dd=pr.x+rr-ll;if(sc&&!cap&&(yy<-xh*1.05||yy>0)){if(dd>bo)bo=dd;continue}if(dd>best)best=dd}
+   var gg=cap?0.10*xh:gap;px=best>-1e9?best+gg:pr.x+pr.p.w+gg;if(sc&&bo>-1e9)px=Math.max(px,bo+0.12*xh);if(!sc)px=Math.max(px,pr.x+0.25*pr.p.w)}
+  px=Math.round(px);it.push({p:p,x:px,t:top,c:c});pr={p:p,x:px,t:top,c:c};x=px+p.w}
  if(!it.length)return null;var X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;it.forEach(function(e){X0=Math.min(X0,e.x);X1=Math.max(X1,e.x+e.p.w);Y0=Math.min(Y0,e.t);Y1=Math.max(Y1,e.t+e.p.h)});
  var w=X1-X0,h=Y1-Y0,A=new Uint8ClampedArray(w*h),L=new Uint8ClampedArray(w*h);
  it.forEach(function(e){var ox=e.x-X0,oy=e.t-Y0,p=e.p;for(var y=0;y<p.h;y++)for(var xx=0;xx<p.w;xx++){var s=y*p.w+xx,a=p.A[s];if(!a)continue;var t=(oy+y)*w+ox+xx;if(a>A[t]){A[t]=a;L[t]=p.L[s]}}});
- return {w:w,h:h,A:A,L:L}}
+ return {w:w,h:h,A:A,L:L,it:it.map(function(e){return {c:e.c,x:e.x-X0,y:e.t-Y0,p:e.p}}),xh:xh}}
+window.__brTest={charger:function(k,cb){brCharger(k,cb)},assembler:brAssembler};
 function brRendu(o,nom){var t=brTc(nom);o.rc=o.rc||{};if(o.rc[t])return o.rc[t];var r=o.j.n[t],v;
  if(r){v=brPiece(o,r);v.crop=1}else{v=brAssembler(o,t);if(v)v.crop=0;else{v=brPiece(o,o.j.n['Léa']);v.crop=1}}return o.rc[t]=v}
 function brRef(o,crop){if(crop)return o.j.n['Léa'][2];if(!o.rl)o.rl=brAssembler(o,'Léa').w;return o.rl}
@@ -1400,12 +1400,12 @@ function err(m,el){var e=$('kerr');e.textContent=m;e.hidden=false;if(el)el.focus
 // 19/12 : paiement direct (atelier_panier_1219.py) : récapitulatif, 2 cases, puis ajout à « Ma sélection »
 function envoyer(){
  if(!S.p.trim()){etape(2);$('kpr').focus();return}if(!window.ATP)return;
- var f=g(K.f,S.f),c=g(K.c,S.c),sac=g(K.s,S.s),dn=$('kdn').value,px=$('kpx').value.trim().slice(0,160),L=lignes().filter(function(l){return l[0]!=='Quantité'});
- if(dn)L.push(['Date de naissance',dn.split('-').reverse().join('/')]);if(px)L.push(['Précisions',px]);
+ var f=g(K.f,S.f),c=g(K.c,S.c),sac=g(K.s,S.s),px=$('kpx').value.trim().slice(0,160),L=lignes().filter(function(l){return l[0]!=='Quantité'});
+ if(px)L.push(['Précisions',px]);
  var src=phBrode()||'img/atelier/coffret-'+S.f+'-'+S.c+'-vierge-'+S.s+'.webp',vu=(window.COFIMG||{})[src]||src;
  ATP.ouvrir({titre:'Coffret '+f.n+' · '+c.n,big:S.p.trim(),vis:'<img src="'+vu+'" alt="">',lignes:L,
   items:[{r:'AT-COF-'+S.f,t:'Coffret de naissance '+f.n+(S.br==='brode'?' brodé':''),l:c.n+' · sac '+sac.n.toLowerCase()+' · '+S.p.trim(),q:S.q,ph:src,u:lien(),
-   o:{f:S.f,c:S.c,s:S.s,p:S.p.trim(),e:S.e,l:S.l,br:S.br,fi:S.br==='brode'?S.fi:'',eb:S.br==='brode'?S.eb:'',le:Object.keys(S.le).map(function(n){return n+':'+S.le[n]}).join(','),dn:dn,px:px},
+   o:{f:S.f,c:S.c,s:S.s,p:S.p.trim(),e:S.e,l:S.l,br:S.br,fi:S.br==='brode'?S.fi:'',eb:S.br==='brode'?S.eb:'',le:Object.keys(S.le).map(function(n){return n+':'+S.le[n]}).join(','),px:px},
    d:'Coffret '+f.n+' · '+L.filter(function(l){return l[0]!=='Coffret'}).map(function(l){return l[0]+' : '+l[1]}).join(' · ')}]})}
 function ouvrir(f,c){if(f)S.f=f;if(c)S.c=c;box.hidden=false;maj();etape(f?1:0);
  setTimeout(function(){box.scrollIntoView({behavior:'smooth',block:'start'})},30)}
