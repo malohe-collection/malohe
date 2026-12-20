@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head><script>window.__h0=location.hash;try{history.scrollRestoration='manual'}catch(e){}</script>
+<head><script>window.__h0=location.hash;if(location.hash==='#selection')document.documentElement.classList.add('vers-panier');try{history.scrollRestoration='manual'}catch(e){}</script>
 <meta charset="utf-8"><script>try{if(Date.now()<new Date('2026-12-15T23:59:00+01:00').getTime())document.documentElement.classList.add('noel','hn-top')}catch(e){}</script><script>function __N0(){return (window.innerWidth||1024)<700?12:24}</script><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://muddy-queen-e444.contact-malohe.workers.dev https://data.geopf.fr https://geo.api.gouv.fr https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="same-origin"><script>if(window.top!==window.self&&location.hostname==="malohe-collection.fr"){document.documentElement.style.visibility="hidden";try{window.top.location.replace(location.href)}catch(e){}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -128,7 +128,7 @@ footer{background:var(--bg2);padding:56px 22px 48px;text-align:center;color:var(
 footer .wrap{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:720px}
 /* cart */
 #cart{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);z-index:40;padding:calc(20px + env(safe-area-inset-top,0px)) 24px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;overflow:auto;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:-30px 0 60px -30px rgba(0,0,0,.35);visibility:hidden}
-#cart.open{transform:none;visibility:visible}
+#cart.open{transform:none;visibility:visible}html.vers-panier body::before{content:"";position:fixed;inset:0;background:var(--bg,#faf8f5);z-index:35}html.vers-panier #cart,html.vers-panier #veil{transition:none!important}
 #veil{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30;opacity:0;pointer-events:none;transition:opacity .4s}
 #veil.open{opacity:1;pointer-events:auto}
 .chead{display:flex;align-items:center;justify-content:space-between}.chead h2{font-size:30px;margin:0}
@@ -1004,7 +1004,7 @@ function __cartOpen(r){var c=null,k=-1;D.cards.some(function(x){var j=-1;x.v.som
 var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1600)}
 var opener;
 function openCart(){opener=document.activeElement;$('#cart').classList.add('open');document.body.classList.add('lock');$('#veil').classList.add('open');$('#closeCart').focus()}
-function closeCart(){$('#cart').classList.remove('open');document.body.classList.remove('lock');$('#veil').classList.remove('open');if(opener&&opener.focus)opener.focus()}
+function closeCart(){document.documentElement.classList.remove('vers-panier');$('#cart').classList.remove('open');document.body.classList.remove('lock');$('#veil').classList.remove('open');if(opener&&opener.focus)opener.focus()}
 $('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#veil').onclick=closeCart;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('#pm').classList.contains('open'))closeP();else if($('#cart').classList.contains('open'))closeCart()}});$('#pclose').onclick=closeP;$('#pveil').onclick=closeP;$('#mbar').onclick=openCart;
 $('#clear').onclick=function(){cart={};save();renderCart()};
@@ -2207,7 +2207,7 @@ for(var i=0;i<h.attributes.length;i++){var a=h.attributes[i];d.setAttribute(a.na
 while(h.firstChild)d.appendChild(h.firstChild);h.parentNode.replaceChild(d,h)}
 var n=document.getElementById('hnoel-t'),e=document.querySelector('.hero h1');
 if(R.classList.contains('noel'))sw(e);else sw(n);})();
-</script><script>/* pages produits */(function(){function L(){var h=[].filter.call(document.querySelectorAll('footer .fpro h4'),function(x){return x.textContent==='Boutique'})[0];if(!h||h.parentNode.querySelector('a[href="catalogue/"]'))return;var li=document.createElement('li'),a=document.createElement('a');a.href='catalogue/';a.textContent='Tous les produits';li.appendChild(a);h.nextElementSibling.appendChild(li)}if(document.readyState==='complete')L();else window.addEventListener('load',L);if((window.__h0||location.hash)!=='#selection')return;try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}function o(){var b=document.getElementById('openCart');if(b)b.click()}if(document.readyState==='complete')setTimeout(o,200);else window.addEventListener('load',function(){setTimeout(o,200)})})();</script><script>/* vitrine accueil */
+</script><script>/* pages produits */(function(){function L(){var h=[].filter.call(document.querySelectorAll('footer .fpro h4'),function(x){return x.textContent==='Boutique'})[0];if(!h||h.parentNode.querySelector('a[href="catalogue/"]'))return;var li=document.createElement('li'),a=document.createElement('a');a.href='catalogue/';a.textContent='Tous les produits';li.appendChild(a);h.nextElementSibling.appendChild(li)}if(document.readyState==='complete')L();else window.addEventListener('load',L);if((window.__h0||location.hash)!=='#selection')return;try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}function o(){var b=document.getElementById('openCart');if(b)b.click()}if(document.readyState!=='loading')o();else document.addEventListener('DOMContentLoaded',o)})();</script><script>/* vitrine accueil */
 (function(){var cat=document.getElementById('catalogue');if(!cat)return;var D;try{D=JSON.parse(document.getElementById('data').textContent)}catch(e){return}
 var K=["007-pure-gold", "001-prestige-for-him", "042-bonheur-supreme", "094-revenant-intense", "116-declare", "020-obscuro", "lait-corps", "juicy-oil-huile-levres-hydratante"];var by={};D.cards.forEach(function(c){by[c.k]=c});
 var TINT={floral:'t-floral',ambre:'t-ambre',frais:'t-frais',aquatique:'t-frais',marin:'t-frais',aromatique:'t-frais',boise:'t-boise',fougere:'t-boise',gourmand:'t-gourmand',fruite:'t-fruite',epice:'t-epice'};
