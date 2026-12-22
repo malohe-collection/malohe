@@ -347,11 +347,27 @@ canvas.vg{display:none}.gmc,.mods button{position:relative}.ph>canvas.vg{display
 #atpt2{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:8px;font-variant-numeric:lining-nums}#atpt2 b{font-size:22px}
 .adel{margin:0;font-size:13.5px;line-height:1.45;background:#f6efe6;border-radius:12px;padding:10px 12px}
 .ack{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}.ack input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:var(--accent)}
-#atpc{display:grid;gap:10px}#atpc[hidden],#atpf[hidden],#atpok[hidden],#atpb[hidden]{display:none}
+#atpc{display:grid;gap:10px}#atpc[hidden],#atpb[hidden]{display:none}
 #atpe{margin:0;color:#a33a2f;font-size:14px}
 .abt{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.abt .btn{flex:1 1 180px;text-align:center;text-decoration:none}
 .btn.g2{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
-#atpok p{margin:0;font-size:15px;line-height:1.5}
+html:has(#atp[open]),html:has(#atpok[open]){overflow:hidden}
+#atpok{border:0;border-radius:22px;padding:22px;width:min(500px,94vw);max-height:92vh;overflow:auto;box-sizing:border-box;background:#fffdf9;color:var(--ink);box-shadow:0 24px 70px rgba(40,25,10,.28)}
+#atpok::backdrop{background:rgba(25,18,12,.55)}
+.okh{display:grid;grid-template-columns:34px minmax(0,1fr) 38px;gap:12px;align-items:center}
+.okh svg{width:34px;height:34px;display:block}
+.okh h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:600;line-height:1.15}
+.okh .ax{width:38px;height:38px;border-radius:50%;border:0;background:var(--bg2);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.oka{display:flex;gap:16px;align-items:center;margin:18px 0 0;padding:12px;background:var(--bg2);border-radius:16px}
+#okv{flex:none;width:92px;height:92px;border-radius:12px;overflow:hidden;position:relative;background:#f0ebe2}#okv[hidden]{display:none}
+#okv>div{position:absolute;left:50%;top:50%;transform-origin:0 0}#okv>div>*{max-width:none!important;max-height:none!important}#okv>div>img,#okv>div svg{display:block;width:100%;height:100%}
+.okt{flex:1;min-width:0;display:grid;gap:8px}.okt p{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15.5px;line-height:1.35}
+.okt b{font-weight:500;font-variant-numeric:lining-nums;white-space:nowrap}.okt small{grid-column:1/-1;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.oks{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 2px 0;font-size:15px}.oks b{font-size:20px;font-weight:600;font-variant-numeric:lining-nums;white-space:nowrap}
+.okn{margin:4px 2px 0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+#atpok .abt{margin-top:18px}#atpok .abt .btn{padding-left:14px;padding-right:14px;white-space:nowrap}
+@media (max-width:520px){#atpok{padding:18px}.okh{grid-template-columns:30px minmax(0,1fr) 38px;gap:10px}.okh svg{width:30px;height:30px}.okh h3{font-size:clamp(20px,6vw,23px);white-space:nowrap}.oka{margin-top:14px;gap:14px}.okt p{grid-template-columns:minmax(0,1fr)}.okt b{grid-row:3}#atpok .abt{flex-direction:column-reverse}#atpok .abt .btn{flex:none;width:100%;box-sizing:border-box}}
+@media (prefers-reduced-motion:no-preference){#atpok[open]{animation:okin .22s cubic-bezier(.2,.8,.3,1)}@keyframes okin{from{opacity:0;transform:translateY(10px)}}}
 .delais a,.cfin a,.fpdelais a{color:var(--accent)}
 .aspe{font-size:13px;color:var(--muted);margin:6px 0 0;text-align:center}.aspe a{color:var(--accent)}
 
@@ -559,17 +575,19 @@ f.addEventListener('submit',function(ev){ev.preventDefault();var em=f.email.valu
 <dialog id="atp" aria-labelledby="atpt"><div class="ah"><h3 id="atpt">Votre création</h3><button type="button" class="ax" id="atpx" aria-label="Fermer">×</button></div>
 <div class="ab"><div id="atpf"><div style="display:grid;gap:12px"><div id="atpv"></div><p id="atpb"><small id="atpbl">Prénom</small><b id="atpbv"></b></p>
 <dl id="atpd"></dl><ul id="atpl"></ul><div id="atpt2"><span>Total</span><b id="atptot"></b></div>
-<p class="adel"><b id="atpfab">Fabrication 5 jours, puis livraison</b> (Colissimo ou GLS, 5,90 € ; colis séparé de vos parfums : 11,80 € en tout si votre sélection contient aussi des parfums ou de la beauté) ou remise en main propre autour de Carvin. Paiement sécurisé à l’étape suivante, avec le reste de votre sélection.</p>
+<p class="adel"><b id="atpfab">Fabrication 5 jours, puis livraison</b> (Colissimo ou GLS, 5,90 €<span id="atpmix" hidden> ; vos parfums et produits de beauté partent dans un colis séparé : 11,80 € en tout</span>) ou remise en main propre autour de Carvin. Paiement sécurisé à l’étape suivante<span id="atpreste" hidden>, avec le reste de votre sélection</span>.</p>
 <div id="atpc"><label class="ack"><input type="checkbox" id="atpk1"> <span>J’ai vérifié l’orthographe <span id="atpk1t">du prénom</span> et les informations ci-dessus : elles seront reproduites telles quelles.</span></label>
 <label class="ack"><input type="checkbox" id="atpk2"> <span>J’ai compris qu’un article personnalisé est fabriqué pour moi : <b>pas de droit de rétractation</b> (article L221-28, 3° du Code de la consommation).</span></label></div>
 <p id="atpe" role="alert" hidden></p>
 <div class="abt"><button type="button" class="btn g2" id="atpm">Modifier</button><button type="button" class="btn" id="atpa">Ajouter à ma sélection</button></div></div></div>
-<div id="atpok" hidden><p><b>Ajouté à votre sélection.</b> Vous pouvez payer maintenant ou continuer vos achats : tout part dans une seule commande.</p>
-<div class="abt" style="margin-top:12px"><button type="button" class="btn g2" id="atpcont">Continuer</button><a class="btn" href="index.html#selection">Voir ma sélection et payer</a></div></div>
 </div></dialog>
+<dialog id="atpok" aria-labelledby="okh"><div class="okh"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#5f7a63"/><path d="M10.5 17.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="okh">Ajouté à votre sélection</h3><button type="button" class="ax" id="okx" aria-label="Fermer">×</button></div>
+<div class="oka"><div id="okv" aria-hidden="true"></div><div class="okt" id="okt"></div></div>
+<p class="oks"><span id="okl"></span><b id="okp"></b></p><p class="okn">Livraison ou remise en main propre à choisir à l’étape suivante.<span id="okm" hidden> Vos parfums et produits de beauté partent dans un colis séparé.</span></p>
+<div class="abt"><button type="button" class="btn g2" id="atpcont">Continuer mes achats</button><a class="btn" id="okgo" href="index.html#selection">Voir ma sélection et payer</a></div></dialog>
 <script type="application/json" id="at-prix">{"AT-COF-petit-tresor":{"n":"Coffret de naissance Petit trésor","p":34.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":5.0}}},"AT-COF-douceur":{"n":"Coffret de naissance Douceur","p":49.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":5.0}}},"AT-COF-naissance":{"n":"Coffret de naissance Naissance","p":74.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":5.0}}},"AT-U-body":{"n":"Body 1 mois au prénom","p":7.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-U-attache":{"n":"Attache-tétine au prénom","p":12.9,"max":20,"perso":1,"req":["p"]},"AT-U-boite":{"n":"Boîte à tétine","p":8.9,"max":20},"AT-U-doudou":{"n":"Doudou lapin au prénom","p":19.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-U-bavoir":{"n":"Bavoir au prénom","p":7.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-U-couverts":{"n":"Cuillère et fourchette au prénom","p":11.9,"max":20,"perso":1,"req":["p"]},"AT-U-brosse":{"n":"Brosse et peigne au prénom","p":9.9,"max":20,"perso":1,"req":["p"]},"AT-U-sac":{"n":"Sac en mousseline au prénom","p":5.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-CARTE":{"n":"Carte souvenir parfumée","pal":[[1,6.5],[51,6.2],[101,5.9]],"min":6,"max":999,"et":{"001":0,"002":0,"003":0,"004":0,"006":0,"007":0,"010":0,"011":0,"012":0,"014":0,"015":0,"016":0,"018":0,"019":0,"020":0,"021":0,"022":0,"023":0,"024":0,"025":0,"026":0,"027":0,"028":0,"029":0,"030":0,"032":0,"033":0,"037":0,"038":0,"039":0,"040":0,"042":0,"044":2,"048":0,"049":0,"051":0,"052":0,"053":0,"054":0,"055":0,"056":0,"057":0,"061":0,"062":0,"064":0,"067":0,"068":2,"069":0,"070":0,"071":0,"072":0,"073":2,"076":0,"079":0,"080":0,"081":0,"082":0,"084":0,"085":0,"086":0,"087":0,"088":0,"089":0,"090":0,"091":0,"093":2,"094":2,"096":0,"097":0,"098":0,"099":1,"100":0,"105":0,"110":2,"113":2,"114":2,"115":0,"116":0,"119":0,"120":0,"121":0,"122":2,"131":2,"132":1,"133":0,"135":2,"136":1,"140":0,"142":2,"145":0,"147":0,"148":0,"150":0,"151":0,"152":0,"153":0,"154":0,"155":0,"156":0,"157":0,"158":0,"159":0,"160":0,"161":0,"162":0,"163":1,"164":1,"166":0},"prest":0.5,"perso":1,"req":["p1","p2"]},"AT-FP":{"n":"Faire-part de naissance","pal":[[1,3.0],[51,2.8],[101,2.6]],"max":999,"opt":{"pap":{"mat":0}},"perso":1,"req":["n"]},"AT-FP-MERCI":{"n":"Cartes de remerciement assorties","pal":[[1,3.0],[51,2.8],[101,2.6]],"max":999,"opt":{"pap":{"mat":0}},"perso":1,"req":["n"]}}</script><script>window.ATP=(function(){
 var K='malohe-cart',A={};try{A=JSON.parse(document.getElementById('at-prix').textContent)}catch(e){}
-var $=function(i){return document.getElementById(i)},D=$('atp'),cur=null,retour=null;
+var $=function(i){return document.getElementById(i)},D=$('atp'),O=$('atpok'),cur=null,retour=null;
 function eur(x){return x.toFixed(2).replace('.',',')+'\u00a0€'}
 // même calcul que la fonction de paiement (stripe/worker.js, prixAtelier) : prix fixe ou paliers + supplément parfum + options
 function pu(r,q,o){var d=A[r];if(!d)return null;o=o||{};var u=typeof d.p==='number'?d.p:0;(d.pal||[]).forEach(function(x){if(q>=x[0])u=x[1]});
@@ -588,17 +606,26 @@ function ouvrir(x){if(!D)return;cur=x;var perso=false,tot=0,ok=true,ul=$('atpl')
  $('atpfab').textContent=x.fab||'Fabrication 5 jours, puis livraison';   // 20/12 : carte souvenir = fabriquée à la main, délai selon la quantité
  $('atptot').textContent=ok?eur(tot):'–';$('atpc').hidden=!perso;$('atpk1').checked=$('atpk2').checked=false;
  $('atpe').hidden=ok;$('atpe').textContent=ok?'':'Ce choix n’est plus disponible : rechargez la page ou écrivez-moi.';$('atpa').disabled=!ok;
- $('atpf').hidden=false;$('atpok').hidden=true;retour=document.activeElement;if(D.showModal)D.showModal();else D.setAttribute('open','');D.scrollTop=0;
+ var c0=lire();$('atpmix').hidden=!mixte(c0);$('atpreste').hidden=!Object.keys(c0).length;retour=document.activeElement;if(D.showModal)D.showModal();else D.setAttribute('open','');D.scrollTop=0;
  if(x.apres)try{x.apres(v)}catch(e){}}
+function mixte(c){for(var k in c)if(!c[k].at&&c[k].q>0)return true;return false}
+// 22/12 : confirmation dans sa propre fenêtre ; l'aperçu du récapitulatif y passe en vignette
+function confirmer(c){var v=$('atpv'),z=$('okv'),n=v.firstElementChild,w=n?n.offsetWidth:0,h=n?n.offsetHeight:0,T=$('okt'),nb=0,st=0;z.innerHTML='';z.hidden=!(w&&h);
+ if(w&&h){var b=document.createElement('div'),e=n.tagName==='IMG'?Math.max(92/w,92/h):n.classList.contains('uph')?92/w:Math.min(84/w,84/h);b.style.cssText='width:'+w+'px;height:'+h+'px;transform:scale('+e+') translate(-50%,-50%)';b.appendChild(n);z.appendChild(b)}
+ T.innerHTML='';cur.items.forEach(function(i){var p=document.createElement('p');p.innerHTML='<span></span><b></b><small></small>';p.children[0].textContent=(i.q>1?i.q+' × ':'')+(i.t||A[i.r].n);p.children[1].textContent=eur(i.p*i.q);p.children[2].textContent=i.l||'';T.appendChild(p)});
+ for(var k in c){nb+=c[k].q||0;st+=(+c[k].p||0)*(c[k].q||0)}
+ $('okl').textContent='Votre sélection : '+nb+(nb>1?' articles':' article');$('okp').textContent=eur(st);$('okm').hidden=!mixte(c);
+ if(O.showModal)O.showModal();else O.setAttribute('open','');O.scrollTop=0;fermer();$('okgo').focus({preventScroll:true})}
+function finir(){if(O.close)O.close();else O.removeAttribute('open')}
 function fermer(){if(D.close)D.close();else D.removeAttribute('open')}
-if(D){$('atpx').addEventListener('click',fermer);$('atpm').addEventListener('click',fermer);$('atpcont').addEventListener('click',fermer);
- D.addEventListener('click',function(ev){if(ev.target===D)fermer()});D.addEventListener('close',function(){if(retour&&retour.focus)try{retour.focus()}catch(e){}});
+if(D){$('atpx').addEventListener('click',fermer);$('atpm').addEventListener('click',fermer);$('atpcont').addEventListener('click',finir);$('okx').addEventListener('click',finir);O.addEventListener('click',function(ev){if(ev.target===O)finir()});addEventListener('pagehide',function(){if(O.open)finir()});
+ D.addEventListener('click',function(ev){if(ev.target===D)fermer()});[D,O].forEach(function(x){x.addEventListener('close',function(){if(!D.open&&!O.open&&retour&&retour.focus)try{retour.focus({preventScroll:true})}catch(e){}})});
  [$('atpk1'),$('atpk2')].forEach(function(k){k.addEventListener('change',function(){if($('atpk1').checked&&$('atpk2').checked)$('atpe').hidden=true})});
  $('atpa').addEventListener('click',function(){if(!cur)return;var perso=cur.items.some(function(i){return A[i.r]&&A[i.r].perso});
   if(perso&&!($('atpk1').checked&&$('atpk2').checked)){$('atpe').textContent='Cochez les deux cases pour confirmer votre création.';$('atpe').hidden=false;($('atpk1').checked?$('atpk2'):$('atpk1')).focus();return}
   var c=lire();cur.items.forEach(function(i){var d=A[i.r],o={};for(var k in i.o)if(i.o[k]!==''&&i.o[k]!=null)o[k]=i.o[k];if(d.perso){o.ok=1;o.nr=1}
    var id=i.r+'~'+cle(JSON.stringify(o)),x=c[id];if(x){x.q+=i.q;x.p=pu(i.r,x.q,o)}else c[id]={r:i.r,t:i.t||d.n,l:i.l||'',p:i.p,q:i.q,o:o,d:i.d||'',u:i.u||'',ph:i.ph||'',at:1}});
-  try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}compteur();$('atpf').hidden=true;$('atpok').hidden=false;$('atpok').querySelector('a').focus()})}
+  try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}compteur();confirmer(c)})}
 compteur();addEventListener('pageshow',compteur);
 return {ouvrir:ouvrir,pu:pu,A:A,eur:eur}})();
 </script>
