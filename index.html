@@ -744,8 +744,41 @@ document.addEventListener('keydown',function(e){var im=e.target.closest&&e.targe
 <div class="pmedia"><img id="pimg" alt=""></div>
 <div class="pbody"><p class="pnum" id="pnum"></p><h2 id="ptitle"></h2><p class="psub" id="psub"></p><div class="pnotes" id="pnotes"></div><p class="pdesc" id="pdesc"></p><div id="pvars"></div><p class="pnote">Sélectionnez un format puis validez pour l’ajouter à votre sélection.</p></div></div>
 <div id="veil"></div>
-<aside id="cart" role="dialog" aria-modal="true" aria-labelledby="ctitle">
-<div class="chead"><div><h2 id="ctitle">Ma sélection</h2><p class="csub" id="csub">Votre panier est vide</p></div><button class="x" id="closeCart" type="button" aria-label="Fermer">×</button></div>
+<style id="panier-page-css">html.vers-panier #cart.vide .cR{display:none}
+.cptop{display:none}.ccol{display:flex;flex-direction:column;min-width:0}
+#ctitle:focus{outline:none}
+#items>.item+:not(.item){margin-top:14px!important}
+#cart.vide .csum,#cart.vide .cform,#cart.vide .cpaybox,#cart.vide .clegal,#cart.vide #clear,#cart.vide #csub{display:none!important}
+.cvide{text-align:center;padding:56px 8px 32px}
+.cvide p{margin:0 0 22px;color:var(--muted);font-size:16px;line-height:1.5}
+.cvide .cvb{display:grid;gap:10px;max-width:300px;margin:0 auto}
+#cart .cvide .btn{margin:0}
+@media (min-width:560px){
+html.vers-panier #cart{width:100%;box-shadow:none;display:block;padding:0 max(28px,calc((100vw - 620px)/2)) 56px;scrollbar-gutter:stable}
+html.vers-panier #veil{display:none}
+html.vers-panier #closeCart{display:none}
+html.vers-panier .cptop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 0;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.cpret{font:inherit;font-size:15px;font-weight:500;color:var(--accent);background:none;border:0;padding:10px 0;cursor:pointer;justify-self:start;white-space:nowrap}
+.cpret:hover{text-decoration:underline;text-underline-offset:4px}
+.cplogo{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:.3em;font-size:20px;color:var(--ink)}
+.cplogo svg{height:34px;width:auto}
+html.vers-panier .chead{border-bottom:0;padding-bottom:8px}
+html.vers-panier .chead h2{font-size:40px}
+html.vers-panier #cart.vide .chead{justify-content:center;text-align:center;padding-top:7vh}
+html.vers-panier #cart.vide .cvide{padding-top:12px}
+}
+@media (min-width:900px){
+html.vers-panier #cart{padding-left:max(40px,calc((100vw - 1080px)/2));padding-right:max(40px,calc((100vw - 1080px)/2))}
+html.vers-panier #cart:not(.vide) .ccols{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:start}
+html.vers-panier .ccols .cR{position:sticky;top:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 24px 20px}
+html.vers-panier .ccols .cR .cpaybox{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:18px 0 4px;margin:4px 0 0}
+html.vers-panier .ccols .cform{padding-top:26px;gap:12px}
+html.vers-panier .ccols #items{padding-top:0}
+html.vers-panier .ccols .item:first-child{border-top:1px solid var(--line)}
+}
+</style><aside id="cart" role="dialog" aria-modal="true" aria-labelledby="ctitle">
+<div class="cptop"><button class="cpret" id="cpret" type="button">← Retour à l’Atelier</button><span class="cplogo" aria-hidden="true"><svg class="mono" viewBox="-8 0 190 215" aria-hidden="true" fill="none"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="0.5" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g1)"/></linearGradient></defs><path d="M110 18A81 81 0 1 0 62 171" stroke="url(#lg2)" stroke-width="2.6" stroke-linecap="round"/><path d="M11 20H47L109 172H77Z" fill="url(#lg2)"/><path class="lf" d="M85.3 172L88.7 172L140.4 20L137 20Z"/><rect class="lf" x="137" y="20" width="8" height="152"/><path class="lf" d="M120 168.8H175V172H120Z"/></svg>MALOHE</span></div>
+<div class="chead"><div><h2 id="ctitle" tabindex="-1">Ma sélection</h2><p class="csub" id="csub">Votre panier est vide</p></div><button class="x" id="closeCart" type="button" aria-label="Fermer">×</button></div>
 <div id="items"></div>
 <div class="csum"><div><span>Sous-total</span><span id="subtotal">0,00 €</span></div><div><span id="shiplab">Livraison</span><span id="ship">—</span></div><p id="shiphint" class="shiphint" hidden></p><div id="cup" hidden></div><div class="total"><span>Total</span><strong id="total">0,00 €</strong></div></div>
 <div class="cform">
@@ -1043,13 +1076,22 @@ function __cartOpen(r){var c=null,k=-1;D.cards.some(function(x){var j=-1;x.v.som
   m.onclick=function(){i.q--;if(i.q<=0)delete cart[id];save();renderCart()};p.onclick=function(){i.q++;save();renderCart()};
   q.appendChild(m);q.appendChild(el('span',null,String(i.q)));q.appendChild(p);l.appendChild(q);r.appendChild(l);
   var rt=el('div','rt');rt.appendChild(el('strong',null,eur(i.p*i.q)));var rm=el('button','rm','Retirer');rm.type='button';rm.onclick=function(){delete cart[id];save();renderCart()};rt.appendChild(rm);r.appendChild(rt);items.appendChild(r)});
- __atNote(items);if(window.__promoRows)window.__promoRows(cart,items,el);if(!ids.length)items.appendChild(el('p','cempty','Votre sélection est vide. Ajoutez des produits depuis le catalogue.'));
+ __atNote(items);if(window.__promoRows)window.__promoRows(cart,items,el);$('#cart').classList.toggle('vide',!ids.length);if(!ids.length){var cv=el('div','cvide');cv.appendChild(el('p',null,'Votre sélection est vide pour le moment.'));var cb=el('div','cvb'),ca=el('a','btn','Découvrir l’Atelier'),cc=el('button','btn ghost','Voir les parfums & beauté');ca.href='atelier.html';cc.type='button';cc.onclick=function(){fermer();var t=$('#catalogue');if(t)t.scrollIntoView()};cb.appendChild(ca);cb.appendChild(cc);cv.appendChild(cb);items.appendChild(cv)}
  $('#csub').textContent=cnt?cnt+(cnt>1?' articles':' article'):'Votre panier est vide';$('#subtotal').textContent=eur(sum);
  majModes();$('#shiplab').textContent=essaiSeul()?'Photo et vidéo':!homeDel()?'Remise en main propre':modeLiv()==='rel'?'Point relais':'Livraison';$('#ship').textContent=sum>0?(ship(sum)?eur(ship(sum)):(homeDel()?'Offerte':'Sans frais')):'—';$('#shiphint').textContent=shipHint(sum);$('#shiphint').hidden=!shipHint(sum);$('#total').textContent=eur(sum+ship(sum));if(window.__etuiHint)window.__etuiHint(cart);try{dv2Up(sum)}catch(e){}$('#count').textContent=String(cnt);mbarUpd(cnt,sum);buildMsg()}
 var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1600)}
 var opener;
-function openCart(){opener=document.activeElement;$('#cart').classList.add('open');document.body.classList.add('lock');$('#veil').classList.add('open');$('#closeCart').focus()}
-function closeCart(){var retourAtelier=document.documentElement.classList.contains('vers-panier')&&/\/atelier\.html/.test(document.referrer||'');if(retourAtelier){if(history.length>1)history.back();else location.href='atelier.html';return}document.documentElement.classList.remove('vers-panier');$('#cart').classList.remove('open');document.body.classList.remove('lock');$('#veil').classList.remove('open');if(opener&&opener.focus)opener.focus()}
+function openCart(){opener=document.activeElement;$('#cart').classList.add('open');document.body.classList.add('lock');$('#veil').classList.add('open');(document.documentElement.classList.contains('vers-panier')?$('#ctitle'):$('#closeCart')).focus()}
+function closeCart(){var retourAtelier=document.documentElement.classList.contains('vers-panier')&&/\/atelier\.html/.test(document.referrer||'');if(retourAtelier){if(history.length>1)history.back();else location.href='atelier.html';return}fermer()}
+function fermer(){document.documentElement.classList.remove('vers-panier');if(window.__cpCols)window.__cpCols();$('#cart').classList.remove('open');document.body.classList.remove('lock');$('#veil').classList.remove('open');if(opener&&opener.focus)opener.focus()}
+(function(){var c=$('#cart'),H=document.documentElement,mq=matchMedia('(min-width:900px)'),w=null,
+ G=['#items','.cform'],R=['.csum','.cpaybox','.clegal','#mailBtn','#waBtn','.cmsg','#clear'],O=['#items','.csum','.cform','.cpaybox','.clegal','#mailBtn','#waBtn','.cmsg','#clear'],N={};
+ O.forEach(function(s){N[s]=c.querySelector(s)});
+ window.__cpCols=function(){var on=mq.matches&&H.classList.contains('vers-panier');if(on===!!w)return;
+  if(on){w=el('div','ccols');var l=el('div','ccol cG'),r=el('div','ccol cR');G.forEach(function(s){if(N[s])l.appendChild(N[s])});R.forEach(function(s){if(N[s])r.appendChild(N[s])});w.appendChild(l);w.appendChild(r);c.appendChild(w)}
+  else{O.forEach(function(s){if(N[s])c.appendChild(N[s])});w.remove();w=null}};
+ window.__cpCols();if(mq.addEventListener)mq.addEventListener('change',window.__cpCols);
+ if(!/\/atelier\.html/.test(document.referrer||''))$('#cpret').textContent='← Retour à la boutique';$('#cpret').onclick=function(){closeCart()}})();
 $('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#veil').onclick=closeCart;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('#pm').classList.contains('open'))closeP();else if($('#cart').classList.contains('open'))closeCart()}});$('#pclose').onclick=closeP;$('#pveil').onclick=closeP;$('#mbar').onclick=openCart;
 $('#clear').onclick=function(){cart={};save();renderCart()};
