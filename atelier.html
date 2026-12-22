@@ -353,6 +353,12 @@ canvas.vg{display:none}.gmc,.mods button{position:relative}.ph>canvas.vg{display
 .abt{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.abt .btn{flex:1 1 180px;text-align:center;text-decoration:none}
 .btn.g2{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
 html:has(#atp[open]),html:has(#atpok[open]){overflow:hidden}
+.ess{background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px;grid-column:1/-1}.ess[hidden],.ess [hidden]{display:none}
+.essl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--ink)}.essl b{font-weight:600;font-variant-numeric:lining-nums;white-space:nowrap}
+.essj{background:#f6efe6;border-radius:12px;padding:10px 12px}.essj b{font-size:23px;color:var(--accent)}
+.ess p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}.ess .btn{width:100%;box-sizing:border-box}
+.essd{font:inherit;font-size:14.5px;background:none;border:0;padding:8px;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:821px){.fpc>.ess{grid-column:2}.fpc>.fpv{grid-row:1/3}}
 #atpok{border:0;border-radius:22px;padding:22px;width:min(500px,94vw);max-height:92vh;overflow:auto;box-sizing:border-box;background:#fffdf9;color:var(--ink);box-shadow:0 24px 70px rgba(40,25,10,.28)}
 #atpok::backdrop{background:rgba(25,18,12,.55)}
 .okh{display:grid;grid-template-columns:34px minmax(0,1fr) 38px;gap:12px;align-items:center}
@@ -420,7 +426,7 @@ html:has(#atp[open]),html:has(#atpok[open]){overflow:hidden}
 <p class="pfm" id="cpm" aria-live="polite"></p><a class="lpdf" href="https://malohe-collection.fr/Malohe-Choix-du-parfum.pdf" target="_blank" rel="noopener">Voir la liste des parfums (PDF)</a></div>
 <p class="fn" id="cerr" role="alert" hidden style="color:#a33a2f">Indiquez les deux prénoms (étape 2).</p><p class="fn" id="qerr" role="alert" hidden style="color:#a33a2f">Indiquez le nombre de cartes (6 minimum).</p><p class="fn" id="perr" role="alert" hidden style="color:#a33a2f">Indiquez le numéro du parfum (voir la liste des parfums).</p><p class="lb">Vos choix · <b>touchez pour modifier</b></p><div class="res" id="res" aria-label="Vos choix"></div></div>
 <div class="pnav"><button type="button" id="pprev" hidden>Retour</button><button type="button" id="pnext">Suivant</button></div>
-<div class="tot" hidden><div><small id="tl">Indiquez le nombre de cartes</small><b id="tv"></b></div><button type="button" class="btn" id="cgo">Vérifier et ajouter</button></div>
+<div class="ess" id="cess" hidden><div class="essl"><span id="tl"></span><b id="tv"></b></div><div class="essl essj" id="cgej"><span>À payer aujourd’hui</span><b>10,00 €</b></div><p id="cget">Je fabrique votre carte et je vous l’envoie en photo et en vidéo sous 2 à 3 jours. Vous validez, puis vous réglez le reste<span id="cger"></span></p><button type="button" class="btn" id="cge">Commander ma carte d’essai</button><button type="button" class="essd" id="cgo">Commander directement, sans essai</button></div>
 <p class="delais">Fabriquée à la main, délai selon la quantité · paiement sécurisé · 6 cartes minimum par parfum · <a href="mailto:contact.malohe@gmail.com?subject=Atelier%20Malohe%20%3A%20demande%20particuli%C3%A8re">une demande particulière ?</a></p>
 </div></div>
 </section>
@@ -430,6 +436,7 @@ html:has(#atp[open]),html:has(#atpok[open]){overflow:hidden}
 <div class="duo"><img src="img/atelier/collection-olivier-portrait.webp" width="1200" height="1600" alt="Collection Olivier : carte souvenir, marque-place, menu et numéro de table assortis" loading="lazy" decoding="async">
 <div><p class="eb">Collection Olivier</p><h3>Faire-part, menus, marque-places</h3>
 <p class="px1">dès 2,60 €</p>
+<p class="ul">Vous voyez votre papeterie avant de la commander : je fabrique un modèle d’essai pour 10 €, déduits de votre commande, et je vous l’envoie en photo et en vidéo.</p>
 <button type="button" class="btn mcb2" data-m="Papeterie de mariage" data-t="faire-part">Demander</button></div></div>
 </section>
 
@@ -466,7 +473,7 @@ html:has(#atp[open]),html:has(#atpok[open]){overflow:hidden}
 <div class="fpr"><label>Nombre de faire-part<input id="fpq" type="number" min="1" max="999" value="30" inputmode="numeric"></label></div>
 <p class="fn" id="fperr" role="alert" hidden style="color:#a33a2f"></p>
 </div>
-<div class="fpbar"><div><small id="fptl"></small><b id="fptot"></b></div><button type="button" class="btn" id="fpgo">Vérifier et ajouter</button></div>
+<div class="ess" id="fpess"><div class="essl"><span id="fptl"></span><b id="fptot"></b></div><div class="essl essj" id="fpgej"><span>À payer aujourd’hui</span><b>10,00 €</b></div><p id="fpget">Je fabrique votre faire-part et je vous l’envoie en photo et en vidéo sous 2 à 3 jours après réception de vos photos. Vous validez, puis vous réglez le reste<span id="fpger"></span></p><button type="button" class="btn" id="fpge">Commander mon faire-part d’essai</button><button type="button" class="essd" id="fpgo">Commander directement, sans essai</button></div>
 <p class="fpdelais">Fabrication 5 jours après réception de vos photos, puis livraison · <a href="mailto:contact.malohe@gmail.com?subject=Atelier%20Malohe%20%3A%20faire-part%20sur%20mesure">une demande particulière ?</a></p>
 </section>
 </section>
@@ -544,7 +551,7 @@ function open(b){cur.m=b.getAttribute('data-m');cur.t=b.getAttribute('data-t');c
  if(im){di.src=im.currentSrc||im.src;di.hidden=false;di.className=im.width>im.height?'lg':''}else di.hidden=true;
  document.getElementById('dt').textContent=cur.m;
  var souv=cur.t==='souvenir'||cur.t==='exclusif',coff=cur.t==='coffret';
- document.getElementById('dsub').textContent=cur.t==='exclusif'?'Création exclusive · maquette '+C.crea+' €, déduite de votre commande':coff?(cur.p?'Coffret de naissance · prénom en flocage':'Coffret de naissance sur mesure'):'Modèle de la collection · sans frais de création';
+ document.getElementById('dsub').textContent=cur.t==='exclusif'?'Création exclusive · maquette '+C.crea+' €, déduite de votre commande':cur.t==='faire-part'?'Modèle d’essai 10 €, déduits de votre commande':coff?(cur.p?'Coffret de naissance · prénom en flocage':'Coffret de naissance sur mesure'):'Modèle de la collection · sans frais de création';
  document.getElementById('lpar').hidden=!souv;document.getElementById('lfin').hidden=coff;
  f.qte.value=coff?1:(cur.t==='naissance'?30:50);var bb=coff||cur.t==='naissance';
  document.getElementById('ldate').textContent=bb?'Date de naissance':'Date de l’événement';document.getElementById('lpren').textContent=bb?'Prénom':'Prénoms';
@@ -575,18 +582,18 @@ f.addEventListener('submit',function(ev){ev.preventDefault();var em=f.email.valu
 })();</script>
 <dialog id="atp" aria-labelledby="atpt"><div class="ah"><h3 id="atpt">Votre création</h3><button type="button" class="ax" id="atpx" aria-label="Fermer">×</button></div>
 <div class="ab"><div id="atpf"><div style="display:grid;gap:12px"><div id="atpv"></div><p id="atpb"><small id="atpbl">Prénom</small><b id="atpbv"></b></p>
-<dl id="atpd"></dl><ul id="atpl"></ul><div id="atpt2"><span>Total</span><b id="atptot"></b></div>
-<p class="adel"><b id="atpfab">Fabrication 5 jours, puis livraison</b> (frais selon le poids du colis, calculés dans votre sélection : à domicile dès 4,90 €, ou en point relais Pickup hors cartes parfumées<span id="atpmix" hidden> ; vos parfums et produits de beauté partent dans un colis séparé</span>) ou remise en main propre autour de Carvin. Paiement sécurisé à l’étape suivante<span id="atpreste" hidden>, avec le reste de votre sélection</span>.</p>
+<dl id="atpd"></dl><ul id="atpl"></ul><div id="atpt2"><span id="atpt2l">Total</span><b id="atptot"></b></div>
+<p class="adel" id="atpess" hidden></p><p class="adel" id="atpdel"><b id="atpfab">Fabrication 5 jours, puis livraison</b> (frais selon le poids du colis, calculés dans votre sélection : à domicile dès 4,90 €, ou en point relais Pickup hors cartes parfumées<span id="atpmix" hidden> ; vos parfums et produits de beauté partent dans un colis séparé</span>) ou remise en main propre autour de Carvin. Paiement sécurisé à l’étape suivante<span id="atpreste" hidden>, avec le reste de votre sélection</span>.</p>
 <div id="atpc"><label class="ack"><input type="checkbox" id="atpk1"> <span>J’ai vérifié l’orthographe <span id="atpk1t">du prénom</span> et les informations ci-dessus : elles seront reproduites telles quelles.</span></label>
-<label class="ack"><input type="checkbox" id="atpk2"> <span>J’ai compris qu’un article personnalisé est fabriqué pour moi : <b>pas de droit de rétractation</b> (article L221-28, 3° du Code de la consommation).</span></label></div>
+<label class="ack"><input type="checkbox" id="atpk2"> <span id="atpk2e" hidden>Mon modèle d’essai est fabriqué pour moi : les 10 € ne sont <b>pas remboursés</b> (pas de droit de rétractation, article L221-28, 3°), ils sont déduits si je commande.</span><span id="atpk2t">J’ai compris qu’un article personnalisé est fabriqué pour moi : <b>pas de droit de rétractation</b> (article L221-28, 3° du Code de la consommation).</span></label></div>
 <p id="atpe" role="alert" hidden></p>
 <div class="abt"><button type="button" class="btn g2" id="atpm">Modifier</button><button type="button" class="btn" id="atpa">Ajouter à ma sélection</button></div></div></div>
 </div></dialog>
 <dialog id="atpok" aria-labelledby="okh"><div class="okh"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#5f7a63"/><path d="M10.5 17.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="okh">Ajouté à votre sélection</h3><button type="button" class="ax" id="okx" aria-label="Fermer">×</button></div>
 <div class="oka"><div id="okv" aria-hidden="true"></div><div class="okt" id="okt"></div></div>
-<p class="oks"><span id="okl"></span><b id="okp"></b></p><p class="okn">Livraison ou remise en main propre à choisir à l’étape suivante.<span id="okm" hidden> Vos parfums et produits de beauté partent dans un colis séparé.</span></p>
+<p class="oks"><span id="okl"></span><b id="okp"></b></p><p class="okn"><span id="okliv">Livraison ou remise en main propre à choisir à l’étape suivante.</span><span id="okm" hidden> Vos parfums et produits de beauté partent dans un colis séparé.</span></p>
 <div class="abt"><button type="button" class="btn g2" id="atpcont">Continuer mes achats</button><a class="btn" id="okgo" href="index.html#selection">Voir ma sélection et payer</a></div></dialog>
-<script type="application/json" id="at-prix">{"AT-COF-petit-tresor":{"n":"Coffret de naissance Petit trésor","p":34.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":5.0}}},"AT-COF-douceur":{"n":"Coffret de naissance Douceur","p":49.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":5.0}}},"AT-COF-naissance":{"n":"Coffret de naissance Naissance","p":74.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":5.0}}},"AT-U-body":{"n":"Body 1 mois au prénom","p":7.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-U-attache":{"n":"Attache-tétine au prénom","p":12.9,"max":20,"perso":1,"req":["p"]},"AT-U-boite":{"n":"Boîte à tétine","p":8.9,"max":20},"AT-U-doudou":{"n":"Doudou lapin au prénom","p":19.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-U-bavoir":{"n":"Bavoir au prénom","p":7.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-U-couverts":{"n":"Cuillère et fourchette au prénom","p":11.9,"max":20,"perso":1,"req":["p"]},"AT-U-brosse":{"n":"Brosse et peigne au prénom","p":9.9,"max":20,"perso":1,"req":["p"]},"AT-U-sac":{"n":"Sac en mousseline au prénom","p":5.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-CARTE":{"n":"Carte souvenir parfumée","pal":[[1,6.5],[51,6.2],[101,5.9]],"min":6,"max":999,"et":{"001":0,"002":0,"003":0,"004":0,"006":0,"007":0,"010":0,"011":0,"012":0,"014":0,"015":0,"016":0,"018":0,"019":0,"020":0,"021":0,"022":0,"023":0,"024":0,"025":0,"026":0,"027":0,"028":0,"029":0,"030":0,"032":0,"033":0,"037":0,"038":0,"039":0,"040":0,"042":0,"044":2,"048":0,"049":0,"051":0,"052":0,"053":0,"054":0,"055":0,"056":0,"057":0,"061":0,"062":0,"064":0,"067":0,"068":2,"069":0,"070":0,"071":0,"072":0,"073":2,"076":0,"079":0,"080":0,"081":0,"082":0,"084":0,"085":0,"086":0,"087":0,"088":0,"089":0,"090":0,"091":0,"093":2,"094":2,"096":0,"097":0,"098":0,"099":1,"100":0,"105":0,"110":2,"113":2,"114":2,"115":0,"116":0,"119":0,"120":0,"121":0,"122":2,"131":2,"132":1,"133":0,"135":2,"136":1,"140":0,"142":2,"145":0,"147":0,"148":0,"150":0,"151":0,"152":0,"153":0,"154":0,"155":0,"156":0,"157":0,"158":0,"159":0,"160":0,"161":0,"162":0,"163":1,"164":1,"166":0},"prest":0.5,"perso":1,"req":["p1","p2"]},"AT-FP":{"n":"Faire-part de naissance","pal":[[1,3.0],[51,2.8],[101,2.6]],"max":999,"opt":{"pap":{"mat":0}},"perso":1,"req":["n"]},"AT-FP-MERCI":{"n":"Cartes de remerciement assorties","pal":[[1,3.0],[51,2.8],[101,2.6]],"max":999,"opt":{"pap":{"mat":0}},"perso":1,"req":["n"]}}</script><script>window.ATP=(function(){
+<script type="application/json" id="at-prix">{"AT-COF-petit-tresor":{"n":"Coffret de naissance Petit trésor","p":34.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":5.0}}},"AT-COF-douceur":{"n":"Coffret de naissance Douceur","p":49.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":5.0}}},"AT-COF-naissance":{"n":"Coffret de naissance Naissance","p":74.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":5.0}}},"AT-U-body":{"n":"Body 1 mois au prénom","p":7.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-U-attache":{"n":"Attache-tétine au prénom","p":12.9,"max":20,"perso":1,"req":["p"]},"AT-U-boite":{"n":"Boîte à tétine","p":8.9,"max":20},"AT-U-doudou":{"n":"Doudou lapin au prénom","p":19.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-U-bavoir":{"n":"Bavoir au prénom","p":7.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-U-couverts":{"n":"Cuillère et fourchette au prénom","p":11.9,"max":20,"perso":1,"req":["p"]},"AT-U-brosse":{"n":"Brosse et peigne au prénom","p":9.9,"max":20,"perso":1,"req":["p"]},"AT-U-sac":{"n":"Sac en mousseline au prénom","p":5.9,"max":20,"perso":1,"req":["p"],"opt":{"br":{"flex":0,"brode":3.0}}},"AT-CARTE":{"n":"Carte souvenir parfumée","pal":[[1,6.5],[51,6.2],[101,5.9]],"min":6,"max":999,"et":{"001":0,"002":0,"003":0,"004":0,"006":0,"007":0,"010":0,"011":0,"012":0,"014":0,"015":0,"016":0,"018":0,"019":0,"020":0,"021":0,"022":0,"023":0,"024":0,"025":0,"026":0,"027":0,"028":0,"029":0,"030":0,"032":0,"033":0,"037":0,"038":0,"039":0,"040":0,"042":0,"044":2,"048":0,"049":0,"051":0,"052":0,"053":0,"054":0,"055":0,"056":0,"057":0,"061":0,"062":0,"064":0,"067":0,"068":2,"069":0,"070":0,"071":0,"072":0,"073":2,"076":0,"079":0,"080":0,"081":0,"082":0,"084":0,"085":0,"086":0,"087":0,"088":0,"089":0,"090":0,"091":0,"093":2,"094":2,"096":0,"097":0,"098":0,"099":1,"100":0,"105":0,"110":2,"113":2,"114":2,"115":0,"116":0,"119":0,"120":0,"121":0,"122":2,"131":2,"132":1,"133":0,"135":2,"136":1,"140":0,"142":2,"145":0,"147":0,"148":0,"150":0,"151":0,"152":0,"153":0,"154":0,"155":0,"156":0,"157":0,"158":0,"159":0,"160":0,"161":0,"162":0,"163":1,"164":1,"166":0},"prest":0.5,"perso":1,"req":["p1","p2"]},"AT-FP":{"n":"Faire-part de naissance","pal":[[1,3.0],[51,2.8],[101,2.6]],"max":999,"opt":{"pap":{"mat":0}},"perso":1,"req":["n"]},"AT-FP-MERCI":{"n":"Cartes de remerciement assorties","pal":[[1,3.0],[51,2.8],[101,2.6]],"max":999,"opt":{"pap":{"mat":0}},"perso":1,"req":["n"]},"AT-ESSAI-CARTE":{"n":"Carte d’essai (photo et vidéo)","p":10,"max":1,"perso":1,"req":["p1","p2"]},"AT-ESSAI-FP":{"n":"Faire-part d’essai (photo et vidéo)","p":10,"max":1,"perso":1,"req":["n"]}}</script><script>window.ATP=(function(){
 var K='malohe-cart',A={};try{A=JSON.parse(document.getElementById('at-prix').textContent)}catch(e){}
 var $=function(i){return document.getElementById(i)},D=$('atp'),O=$('atpok'),cur=null,retour=null;
 function eur(x){return x.toFixed(2).replace('.',',')+'\u00a0€'}
@@ -604,6 +611,12 @@ function ouvrir(x){if(!D)return;cur=x;var perso=false,tot=0,ok=true,ul=$('atpl')
  $('atpt').textContent=x.titre||'Votre création';var v=$('atpv');v.innerHTML=x.vis||'';
  $('atpb').hidden=!x.big;$('atpbl').textContent=x.bigl||'Prénom';$('atpbv').textContent=x.big||'';$('atpk1t').textContent=x.bigk||'du prénom';
  var dl=$('atpd');dl.innerHTML='';(x.lignes||[]).forEach(function(l){if(!l[1])return;var e=document.createElement('div');e.innerHTML='<dt></dt><dd></dd>';e.firstChild.textContent=l[0];e.lastChild.textContent=l[1];dl.appendChild(e)});
+ var E=x.essai,E0=null;if(E&&ok){E0={n:x.items[0].q,tot:Math.round(tot*100)/100};E0.reste=Math.round((E0.tot-A[E.r].p)*100)/100;
+  var le=document.createElement('li');le.innerHTML='<span>Reste à payer après validation</span><b></b>';le.lastChild.textContent=eur(E0.reste);ul.appendChild(le);
+  $('atpess').innerHTML='<b>1.</b> Votre modèle en photo et en vidéo sous 2 à 3 jours'+(E.photos?' après réception de vos photos':'')+'.<br><b>2.</b> Vous validez. Une photo refaite est comprise, puis 10\u00a0€ par nouvel essai.<br><b>3.</b> Vous réglez le reste, livraison en plus, et je fabrique vos '+E0.n+' '+E.quoi+'.';
+  var i0=x.items[0];cur=Object.assign({},x,{items:[{r:E.r,t:E.t,l:(i0.l?i0.l+' · ':'')+'pour '+E0.n+' '+E.quoi+' ('+eur(E0.tot)+')',p:A[E.r].p,q:1,o:Object.assign({},i0.o,{nb:String(E0.n)}),u:i0.u,ph:i0.ph,es:E0,
+   d:'ESSAI pour '+E0.n+' '+E.quoi+' à '+eur(i0.p).replace('\u00a0',' ')+' = '+eur(E0.tot).replace('\u00a0',' ')+' · '+i0.d}]});tot=A[E.r].p}
+ $('atpess').hidden=$('atpk2e').hidden=!E0;$('atpdel').hidden=$('atpk2t').hidden=!!E0;$('atpt2l').textContent=E0?'À payer aujourd’hui':'Total';$('atpa').textContent=E0?'Ajouter mon modèle d’essai':'Ajouter à ma sélection';
  $('atpfab').textContent=x.fab||'Fabrication 5 jours, puis livraison';   // 20/12 : carte souvenir = fabriquée à la main, délai selon la quantité
  $('atptot').textContent=ok?eur(tot):'–';$('atpc').hidden=!perso;$('atpk1').checked=$('atpk2').checked=false;
  $('atpe').hidden=ok;$('atpe').textContent=ok?'':'Ce choix n’est plus disponible : rechargez la page ou écrivez-moi.';$('atpa').disabled=!ok;
@@ -616,6 +629,7 @@ function confirmer(c){var v=$('atpv'),z=$('okv'),n=v.firstElementChild,w=n?n.off
  T.innerHTML='';cur.items.forEach(function(i){var p=document.createElement('p');p.innerHTML='<span></span><b></b><small></small>';p.children[0].textContent=(i.q>1?i.q+' × ':'')+(i.t||A[i.r].n);p.children[1].textContent=eur(i.p*i.q);p.children[2].textContent=i.l||'';T.appendChild(p)});
  for(var k in c){nb+=c[k].q||0;st+=(+c[k].p||0)*(c[k].q||0)}
  $('okl').textContent='Votre sélection : '+nb+(nb>1?' articles':' article');$('okp').textContent=eur(st);$('okm').hidden=!mixte(c);
+ var es=Object.keys(c).every(function(k){return c[k].es}),e1=cur.items[0].es;$('okliv').textContent=es?'Sans frais de livraison : votre modèle arrive en photo et en vidéo.'+(e1?' Reste '+eur(e1.reste)+' après validation, livraison en plus.':''):'Livraison ou remise en main propre à choisir à l’étape suivante.';
  if(O.showModal)O.showModal();else O.setAttribute('open','');O.scrollTop=0;fermer();$('okgo').focus({preventScroll:true})}
 function finir(){if(O.close)O.close();else O.removeAttribute('open')}
 function fermer(){if(D.close)D.close();else D.removeAttribute('open')}
@@ -625,7 +639,7 @@ if(D){$('atpx').addEventListener('click',fermer);$('atpm').addEventListener('cli
  $('atpa').addEventListener('click',function(){if(!cur)return;var perso=cur.items.some(function(i){return A[i.r]&&A[i.r].perso});
   if(perso&&!($('atpk1').checked&&$('atpk2').checked)){$('atpe').textContent='Cochez les deux cases pour confirmer votre création.';$('atpe').hidden=false;($('atpk1').checked?$('atpk2'):$('atpk1')).focus();return}
   var c=lire();cur.items.forEach(function(i){var d=A[i.r],o={};for(var k in i.o)if(i.o[k]!==''&&i.o[k]!=null)o[k]=i.o[k];if(d.perso){o.ok=1;o.nr=1}
-   var id=i.r+'~'+cle(JSON.stringify(o)),x=c[id];if(x){x.q+=i.q;x.p=pu(i.r,x.q,o)}else c[id]={r:i.r,t:i.t||d.n,l:i.l||'',p:i.p,q:i.q,o:o,d:i.d||'',u:i.u||'',ph:i.ph||'',at:1}});
+   var id=i.r+'~'+cle(JSON.stringify(o)),x=c[id];if(x){x.q=Math.min(d.max||999,x.q+i.q);x.p=pu(i.r,x.q,o)}else c[id]={es:i.es,r:i.r,t:i.t||d.n,l:i.l||'',p:i.p,q:i.q,o:o,d:i.d||'',u:i.u||'',ph:i.ph||'',at:1}});
   try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}compteur();confirmer(c)})}
 compteur();addEventListener('pageshow',compteur);
 return {ouvrir:ouvrir,pu:pu,A:A,eur:eur}})();
@@ -980,7 +994,7 @@ function grid(){$('gm').innerHTML=L.map(function(x,i){return '<button type="butt
 function mods(){$('mods').innerHTML=L.map(function(x,i){return '<button type="button" data-m="'+x[0]+'" aria-pressed="'+(x[0]===o.m)+'">'+mini(x[0],'m'+i)+'<canvas class="vg" width="225" height="300" aria-hidden="true"></canvas>'+x[1]+'</button>'}).join('');
  $('mods').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){choisir(b.getAttribute('data-m'))})});ajuster($('mods'))}
 function choisir(m){o.m=m;if($('creer').classList.contains('studio'))setTimeout(titreStudio,0);o.papier=papDef(MOD[m]);dots('papier');texs();regle();$('mods').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===m)});draw(true);rafraichir()}
-function onglet(k){document.querySelectorAll('.tb button').forEach(function(b){var on=b.id==='t-'+k;b.setAttribute('aria-selected',on);$(b.getAttribute('aria-controls')).hidden=!on});document.querySelector('.tot').hidden=k!=='commande';
+function onglet(k){document.querySelectorAll('.tb button').forEach(function(b){var on=b.id==='t-'+k;b.setAttribute('aria-selected',on);$(b.getAttribute('aria-controls')).hidden=!on});$('cess').hidden=k!=='commande';
  var E=['modele','texte','couleurs','flacon','commande'],i=E.indexOf(k),N={texte:'Texte',couleurs:'Couleurs',flacon:'Flacon',commande:'Commande'};ETAPE=k;
  E.forEach(function(x,j){var b=$('t-'+x);if(j<i)VU[x]=1;b.classList.toggle('fait',!!VU[x]&&x!==k)});
  $('pprev').hidden=i<=0;document.querySelector('.pnav').classList.toggle('fin',k==='commande');$('pnext').hidden=i>=E.length-1;if(i<E.length-1)$('pnext').textContent='Suivant : '+N[E[i+1]];if(k==='commande')resume();if($('creer').classList.contains('studio'))titreStudio()}
@@ -1041,7 +1055,7 @@ function etoiles(v){var m=String(v||'').match(/\d{1,3}/);if(!m)return {n:'',e:0}
 function msgParfum(el,v){var r=etoiles(v);el.className='pfm'+(r.e<0?' ko':'');el.textContent=!r.n?'':r.e<0?'N° '+r.n+' absent de la liste : vérifiez le numéro.':r.e?'★★'.slice(0,r.e)+' Supplément +'+eur(r.e*C.prest)+' par carte, ajouté au prix':'N° '+r.n+' : inclus dans le prix de la carte';return r}
 function supParfum(v){var e=etoiles(v).e;return e>0?e*C.prest:0}
 function prix(){var n=q(),u=(n>100?C.souvenir[2]:n>50?C.souvenir[1]:C.souvenir[0])+supParfum($('cp').value);
- if(qOk()){$('tl').textContent=n+' × '+eur(u);$('tv').textContent=eur(u*n);$('qerr').hidden=true}else{$('tl').textContent='Indiquez le nombre de cartes';$('tv').textContent=''}return [n,u]}
+ if(qOk()){$('tl').textContent=n+' cartes × '+eur(u);$('tv').textContent=eur(u*n);$('cger').textContent=' : '+eur(u*n-10)+' + livraison.';$('qerr').hidden=true}else{$('tl').textContent='Indiquez le nombre de cartes';$('tv').textContent='';$('cger').textContent='.'}return [n,u]}
 document.querySelectorAll('a[href="#creer"]').forEach(function(l){l.addEventListener('click',function(e){if($('creer').hidden){e.preventDefault();(document.getElementById('mariage')||$('gm')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}})});
 ['foil','ruban','papier'].forEach(dots);texs();pols();fls();regle();grid();mods();draw(false);vignettes();
 var pt;['c1','c2','cd','cm'].forEach(function(i){$(i).addEventListener('input',function(){draw(false);if(i==='c1'||i==='c2'){clearTimeout(pt);pt=setTimeout(pols,200)}})});
@@ -1065,15 +1079,16 @@ function details(){var p=prix(),v=val(),nm=L.filter(function(x){return x[0]===o.
  if(!$('cm').hidden&&v.merci)d.push(['Petit mot',v.merci]);var pr=etoiles($('cp').value);d.push(['Parfum',$('cp').value.trim()?($('cp').value.trim()+(pr.e<0?' (numéro à vérifier)':'')):'à conseiller']);if(pr.e>0)d.push(['Supplément parfum','★★'.slice(0,pr.e)+' +'+eur(pr.e*C.prest).replace('\u00a0',' ')+' par carte']);
  return {d:d,nm:nm,n:p[0],u:p[1]}}
 // 19/12 : paiement direct : récapitulatif commun (atelier_panier_1219.py), 2 cases, puis « Ma sélection »
-$('cgo').addEventListener('click',function(){if(!qOk()){onglet('commande');$('qerr').hidden=false;$('cq').focus();return}
+$('cgo').addEventListener('click',function(){valider(false)});$('cge').addEventListener('click',function(){valider(true)});
+function valider(essai){if(!qOk()){onglet('commande');$('qerr').hidden=false;$('cq').focus();return}
  var p1=$('c1').value.trim(),p2=$('c2').value.trim();if(!p1||!p2){onglet('texte');$('cerr').hidden=false;$((p1?'c2':'c1')).focus();return}$('cerr').hidden=true;$('qerr').hidden=true;
  var pr=etoiles($('cp').value);if(!pr.n){onglet('commande');$('perr').hidden=false;$('cp').focus();return}$('perr').hidden=true;if(pr.e<0){onglet('commande');$('cp').focus();return}if(!window.ATP)return;
  var r=details(),n=q(),oo={m:o.m,p1:p1,p2:p2,d:$('cd').value,mot:$('cm').hidden?'':$('cm').value.trim(),pf:pr.n||''};
  ['police','foil','flacon','bouchon','ruban','papier','texture','coins'].forEach(function(k){oo[k]=String(o[k])});
- ATP.ouvrir({titre:'Carte souvenir · '+r.nm,fab:'Fabriquée à la main, délai selon la quantité, puis livraison',big:p1+' & '+p2,bigl:'Prénoms',bigk:'des prénoms',vis:'<div>'+carte(MOD[o.m],val(),'R')+'</div>',apres:function(v){ajuster(v)},
+ ATP.ouvrir({titre:'Carte souvenir · '+r.nm,fab:'Fabriquée à la main, délai selon la quantité, puis livraison',big:p1+' & '+p2,bigl:'Prénoms',bigk:'des prénoms',essai:essai?{r:'AT-ESSAI-CARTE',t:'Carte d’essai '+r.nm,quoi:'cartes'}:null,vis:'<div>'+carte(MOD[o.m],val(),'R')+'</div>',apres:function(v){ajuster(v)},
   lignes:r.d.filter(function(x){return x[0]!=='Prénoms'}),
   items:[{r:'AT-CARTE',t:'Carte souvenir parfumée '+r.nm,l:p1+' & '+p2+(oo.d?' · '+oo.d.split('-').reverse().join('/'):''),q:n,o:oo,u:lien(),
-   d:'Carte '+r.nm+' · '+r.d.map(function(x){return x[0]+' : '+x[1]}).join(' · ')}]})});
+   d:'Carte '+r.nm+' · '+r.d.map(function(x){return x[0]+' : '+x[1]}).join(' · ')}]})}
 relire();window.addEventListener('hashchange',relire);
 })();
 </script><script>(function(){
@@ -1177,7 +1192,8 @@ function draw(){var fa=MOD[s.m][1]==='arche';$('fpcol').hidden=fa;if(fa)$('fpco'
  $('fpEnv').innerHTML=enveloppe();prix()}
 function pu(q){var a=C.fp;return (q>100?a[2]:q>50?a[1]:a[0])+PAP[s.pap][1]}
 function prix(){var q=Math.max(1,parseInt($('fpq').value,10)||1),u=pu(q),r=$('fprm').checked?Math.max(1,parseInt($('fprq').value,10)||1):0,ur=r?pu(r):0,t=q*u+r*ur;
- $('fptl').textContent=q+' faire-part × '+eur(u)+(r?' + '+r+' remerciements × '+eur(ur):'');$('fptot').textContent=eur(t);return [q,u,r,ur,t]}
+ $('fptl').textContent=q+' faire-part × '+eur(u)+(r?' + '+r+' remerciements × '+eur(ur):'');$('fptot').textContent=eur(t);
+ var es=t>=20;['fpge','fpgej','fpget'].forEach(function(i){$(i).hidden=!es});$('fpgo').className=es?'essd':'btn';$('fpgo').textContent=es?'Commander directement, sans essai':'Vérifier et ajouter';$('fpger').textContent=' : '+eur(t-10)+' + livraison.';return [q,u,r,ur,t]}
 function choix(id,list,cur,lab,cb){$(id).innerHTML=list.map(function(k){return '<button type="button" data-v="'+k[0]+'" aria-pressed="'+(k[0]===cur)+'"'+(k[2]?' style="'+k[2]+'"':'')+' aria-label="'+esc(k[1])+'" title="'+esc(k[1])+'">'+(lab?esc(k[1]):'')+'</button>'}).join('');
  $(id).querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){cb(b.getAttribute('data-v'))})})}
 function ui(){choix('fpmods',Object.keys(MOD).map(function(k){return [k,MOD[k][0]]}),s.m,1,modele);
@@ -1200,7 +1216,8 @@ function face(f){s.face=f;document.querySelectorAll('.fpsw button').forEach(func
  if(matchMedia('(max-width:860px)').matches){var m=$('fpM');if(f==='M'){$('fps').appendChild(m);m.removeAttribute('data-cache')}else if(m.parentNode===$('fps'))document.querySelector('.fpx2').appendChild(m)}}
 document.querySelectorAll('.fpsw button').forEach(function(b){b.addEventListener('click',function(){face(b.getAttribute('data-f'))})});
 // 19/12 : paiement direct : récapitulatif commun (atelier_panier_1219.py), photos envoyées ensuite en réponse à l'e-mail de confirmation
-$('fpgo').addEventListener('click',function(){var e=$('fperr'),n=$('fpn').value.trim();e.hidden=true;if(!window.ATP)return;
+$('fpgo').addEventListener('click',function(){validerFp(false)});$('fpge').addEventListener('click',function(){validerFp(true)});
+function validerFp(essai){var e=$('fperr'),n=$('fpn').value.trim();e.hidden=true;if(!window.ATP)return;
  if(!n){e.textContent='Indiquez le prénom de bébé.';e.hidden=false;$('fpn').focus();return}
  if($('fpad').value.trim()===$('fpad').defaultValue.trim()){e.textContent='Remplacez l’exemple « parents et adresse » par le vôtre (ou videz le champ).';e.hidden=false;$('fpad').focus();return}
  var p=prix(),gx=$('fpg').value==='f'?'fille':'garçon',env=ENV[s.env][0]+(s.env==='assortie'?' ('+PAL[s.pal][0]+')':''),
@@ -1213,7 +1230,7 @@ $('fpgo').addEventListener('click',function(){var e=$('fperr'),n=$('fpn').value.
   its=[{r:'AT-FP',t:'Faire-part de naissance '+MOD[s.m][0],l:n+' · '+PAL[s.pal][0],q:p[0],o:o,u:u,ph:'img/atelier/fp-'+s.m+'.webp',d:'Prénom : '+n+' · '+dsc}];
  if(p[2])its.push({r:'AT-FP-MERCI',t:'Cartes de remerciement '+MOD[s.m][0],l:n+' · '+PAL[s.pal][0],q:p[2],o:{m:s.m,pal:s.pal,pap:s.pap,env:s.env,co:o.co,n:n},u:u,ph:'img/atelier/fp-'+s.m+'.webp',
   d:'Cartes de remerciement assorties au faire-part '+MOD[s.m][0]+' · Prénom : '+n+' · Papier : '+PAP[s.pap][0]});
- ATP.ouvrir({titre:'Faire-part '+MOD[s.m][0],big:n,lignes:L,items:its})});
+ ATP.ouvrir({titre:'Faire-part '+MOD[s.m][0],big:n,essai:essai?{r:'AT-ESSAI-FP',t:'Faire-part d’essai '+MOD[s.m][0],quoi:'faire-part',photos:1}:null,lignes:L,items:its})}
 function qualite(){var m=[];s.taille.forEach(function(t,i){if(t&&(Math.min(t[0],t[1])<1200||Math.max(t[0],t[1])<1800))m.push('photo '+(i+1)+' ('+t[0]+' × '+t[1]+' px)')});
  $('fpqual').hidden=!m.length;$('fpqual').textContent=m.length?'Attention : '+m.join(', ')+' un peu petite pour une impression nette. Envoyez-moi l’original en taille réelle.':''}
 var CH={m:0,pal:0,pol:0,pap:0,env:0},CI={n:'fpn',g:'fpg',d:'fpd',h:'fph',p:'fpp',z:'fpz',a:'fpa',l:'fpl',x:'fpx',ad:'fpad',q:'fpq',rq:'fprq'};
