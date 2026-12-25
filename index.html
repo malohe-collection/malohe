@@ -1834,7 +1834,7 @@ window.__addr=S;
 <script id="p05b-js">(function(){var M=window.MAL;if(!M)return;var st=M.st;
 ['tabs','subnav'].forEach(function(id){var n=document.getElementById(id);if(n)n.addEventListener('click',function(){st._auto=0},true)});
 document.addEventListener('input',function(e){if(e.target.id!=='q'||!st._auto||!e.target.value.trim())return;st._auto=0;
- if(st.th==='parfums'&&st.g==='all'&&!st.lx&&!st.f&&!st.cat){st.th='all';M.renderAll()}},true)})();</script><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7810cec2edd5475db315d6a726e11bef"}'></script><!-- End Cloudflare Web Analytics -->
+ if(st.th!=='all'&&st.g==='all'&&!st.lx&&!st.f&&!st.cat&&!st.pr&&!st.fv){st.th='all';M.renderAll()}},true)})();</script><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7810cec2edd5475db315d6a726e11bef"}'></script><!-- End Cloudflare Web Analytics -->
 <style id="dv2-css">
 /* ---- design v2 (06/11/2026) ---- */
 :root{--acc2:#7A5638}
@@ -2415,7 +2415,7 @@ var vx=C.querySelector('.vitx');if(vx){vx.parentNode.removeChild(vx);vx=null}
 function on(){return H.classList.contains('mcat')}function fiche(){return location.hash.indexOf('#p/')===0}
 function cle(){return st.lx?'luxury':st.th}
 function haut(){try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}}
-function choisir(k){st._auto=0;st.th=k==='luxury'?'parfums':(T[k]?k:'all');st.g='all';st.cat='';st.f='';st.o='';st.lx=k==='luxury'?1:0;st.pr='';st.fv=0;st.q='';if(Q)Q.value='';st.n=__N0();C.classList.remove('vit');M.renderAll()}
+function choisir(k){st._auto=1;st.th=k==='luxury'?'parfums':(T[k]?k:'all');st.g='all';st.cat='';st.f='';st.o='';st.lx=k==='luxury'?1:0;st.pr='';st.fv=0;st.q='';if(Q)Q.value='';st.n=__N0();C.classList.remove('vit');M.renderAll()}
 function sync(){if(!on())return;var k=cle(),x=T[k];h2.textContent=k==='luxury'?'Collection Luxury':x?x.n:'Toute la collection';sub.textContent=k==='luxury'?'Les extraits de parfum Olfazeta Luxury, en flacon de 50 ml.':x?x.d:'Parfums, brumes, maquillage, soins, maison et entretien.';
  if(!attend&&!fiche()&&location.hash!=='#u-'+k)try{history.replaceState({u:k},'',base()+'#u-'+k)}catch(e){}}
 function montrer(){y0=window.scrollY;H.classList.add('mcat');if(C.classList.contains('vit')){C.classList.remove('vit');M.renderAll()}}
