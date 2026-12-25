@@ -2410,7 +2410,7 @@ var b=document.querySelector("header a.brand");if(b){b.removeAttribute("data-go"
 var st=M.st,T={},y0=0,attend=0,pousse=0,G=document.getElementById('grid'),Q=document.getElementById('q'),base=function(){return location.pathname+location.search};M.D.themes.forEach(function(x){T[x.k]=x});
 var h2=C.querySelector('h2'),r=document.createElement('button'),sub=document.createElement('p');r.type='button';r.className='catr';r.innerHTML='<b aria-hidden="true">←</b><span>Tous les univers</span>';h2.parentNode.insertBefore(r,h2);
 sub.className='cats';h2.parentNode.insertBefore(sub,h2.nextSibling);h2.tabIndex=-1;h2.style.outline='none';
-var vx=C.querySelector('.vitx');if(vx)S.parentNode.insertBefore(vx,S.nextSibling);
+var vx=C.querySelector('.vitx');if(vx){vx.parentNode.removeChild(vx);vx=null}
 [].forEach.call(document.querySelectorAll('a[href="#catalogue"][data-go]'),function(a){a.removeAttribute('data-go')});
 function on(){return H.classList.contains('mcat')}function fiche(){return location.hash.indexOf('#p/')===0}
 function cle(){return st.lx?'luxury':st.th}
