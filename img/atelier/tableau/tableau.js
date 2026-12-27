@@ -52,8 +52,7 @@ function vue(){const OR=CO[S.cd][1];
   else l.forEach((a,j)=>{const nm=esc(a[0].trim()),an=esc(a[1].trim());g+=txt(nm+(nm&&an?' <tspan font-family="Jost" font-weight="400" font-size=".82em">– '+an+'</tspan>':an),cx,143+j*(l.length>2?11.5:14),9.6,F[1],F[2],L-3)});
  });
  if(S.fam.trim())g+=txt(esc(S.fam.trim()),148.5,190.5,14.5,F[1],F[2],200,OR);
- const fil=[...Array(26)].map((_,i)=>{const h=i%2,v=(i*37%100)/100,a=(i*53%100)/100;return h?`M${8+a*250} ${(v*11+(i%4<2?.8:225.200)).toFixed(1)}h${20+v*40}`:`M${(v*11+(i%4<2?.8:312.200)).toFixed(1)} ${8+a*170}v${18+a*30}`}).join('');
- $('vue').innerHTML=`<defs><linearGradient id="bo" x2="1" y2="1"><stop stop-color="#d8c4a8"/><stop offset=".5" stop-color="#cdb797"/><stop offset="1" stop-color="#c3ab8a"/></linearGradient></defs><rect width="325" height="238" rx=".8" fill="url(#bo)"/><path d="${fil}" stroke="#a98f6c" stroke-width=".35" opacity=".55" fill="none"/><path d="M0 0L13 13M325 0L312 13M0 238L13 225M325 238L312 225" stroke="#a48a68" stroke-width=".4"/><rect x="12.500" y="12.500" width="300" height="213" fill="#a58c6b"/><g transform="translate(14 14)"><rect width="297" height="210" fill="#fcfaf6"/><path d="M0 210V0H297" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1.600"/>${g}</g>`;
+ $('vue').innerHTML=`<g transform="translate(14 14)"><rect width="297" height="210" fill="#fcfaf6"/><rect width="297" height="1.6" fill="#3a2a1a" opacity=".10"/><rect y="1.6" width="297" height="1.6" fill="#3a2a1a" opacity=".05"/>${g}</g><image href="img/atelier/tableau/cadre.webp" width="325" height="238" preserveAspectRatio="none"/>`;
  const pb=trop;$('vue').querySelectorAll('text[data-max]').forEach(t=>{const w=t.getComputedTextLength(),m=+t.dataset.max,f=t.getAttribute('font-family');let z=parseFloat(t.getAttribute('font-size'));if(w>m){z*=m/w;t.setAttribute('font-size',z.toFixed(2))}t.setAttribute('stroke-width',renf(f,z).toFixed(2));if(z<6.8||trait(f,z)<MINI)pb.push('« '+t.textContent+' » est trop long pour sa place : il serait trop fin à découper.')});
  [S.ti,S.fam,...S.e.flatMap(e=>e.l.flat())].forEach(t=>{const m=t.match(MAUVAIS);if(m)pb.push('Le caractère « '+m[0]+' » ne peut pas être découpé : retirez-le.')});
  const tm=S.ti.match(MAUVAIS),v=$('ver'),ko=!!tm||!S.ti.trim()||titre.h<11||titre.e<MINI;v.classList.toggle('ko',ko);
@@ -105,7 +104,7 @@ $('voir').addEventListener('click',()=>{const er=t=>{$('re').textContent=t;$('re
  const o={ti,f:S.ec,ct:S.ct,cd:S.cd,d:1};if(fa)o.s=fa;S.e.forEach((e,i)=>o['e'+(i+1)]=(e.d+' '+li(e)).trim());
  ATP.ouvrir({titre:'Tableau de famille',big:ti,bigl:'Le titre',bigk:'du titre, des prénoms et des dates',vis:`<div style="width:280px;height:205px;margin:auto"><svg viewBox="0 0 325 238" width="280" height="205" aria-hidden="true">${$('vue').innerHTML.replace(/( id="|url\(#)/g,'$1r-')}</svg></div>`,
   lignes:[...S.e.map((e,i)=>['Dessin '+(i+1),D[e.d][0]+(li(e)?' : '+li(e):'')]),['Signature',fa||'Aucune'],['Écriture',ec],['Couleurs','Texte '+CO[S.ct][0].toLowerCase()+', dessins '+CO[S.cd][0].toLowerCase()],['Format','A4, encadré']],
-  items:[{r:REF,t:'Tableau de famille',l:[ti,fa,S.e.length+(S.e.length>1?' dessins':' dessin')].filter(Boolean).join(' · '),q:1,o,ph:'img/atelier/tableau/exemple.webp',u,d}]})});
+  items:[{r:REF,t:'Tableau de famille',l:[ti,fa,S.e.length+(S.e.length>1?' dessins':' dessin')].filter(Boolean).join(' · '),q:1,o,ph:'img/atelier/tableau/exemple.webp?v=2',u,d}]})});
 const pose=()=>{$('ti').value=S.ti;$('fam').value=S.fam;tout()};
 pose();rouvrir();addEventListener('hashchange',rouvrir);
 Promise.all(Object.values(EC).map(f=>document.fonts.load(f[2]+' 20px '+f[1])).concat(document.fonts.load('400 20px Jost'))).then(vue);
